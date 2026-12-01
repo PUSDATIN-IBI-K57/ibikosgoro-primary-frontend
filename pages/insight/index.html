@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insight Kampus: Berita & Ormawa - IBIK 1957</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header id="header-placeholder"></header>
+
+  <main>
+    <section class="blog-hero-atmospheric">
+      <div class="hero-grid-pattern"></div>
+      <div class="container position-relative">
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb mb-0 small">
+            <li class="breadcrumb-item"><a href="../../index.html" class="text-white-50 text-decoration-none">Beranda</a></li>
+            <li class="breadcrumb-item active text-warning" aria-current="page">Insight Kampus</li>
+          </ol>
+        </nav>
+        <div class="row align-items-end g-4">
+          <div class="col-lg-8">
+            <span class="section-eyebrow-dark mb-3"><i class="bi bi-broadcast"></i> Portal Informasi & Aktivitas</span>
+            <h1 class="display-5 fw-bold text-white mb-3">Insight Kampus IBIK 1957</h1>
+            <p class="lead text-white-50 mb-0 readable-text">
+              Eksplorasi berita terkini institusi, capaian prestasi mahasiswa, serta dokumentasi kegiatan Himpunan dan UKM.
+            </p>
+          </div>
+          <div class="col-lg-4 d-flex gap-2 justify-content-lg-end">
+            <a href="berita.html" class="btn btn-ibik-primary btn-sm">Blog Berita</a>
+            <a href="ormawa.html" class="btn btn-outline-light btn-sm rounded-pill">Kegiatan Ormawa</a>
+          </div>
+        </div>
+      </div>
+      <div class="blog-hero-fade-bottom"></div>
+    </section>
+
+    <section class="blog-flow-surface pb-5">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+          <div class="blog-filter-bar d-inline-flex gap-1" id="filter-buttons">
+            <button type="button" class="blog-pill-btn active" data-kat="semua">Semua Insight</button>
+            <button type="button" class="blog-pill-btn" data-kat="berita">Berita Kampus</button>
+            <button type="button" class="blog-pill-btn" data-kat="ormawa">Kegiatan Ormawa</button>
+          </div>
+          <div class="small text-muted fw-medium" id="insight-count">Menampilkan semua publikasi</div>
+        </div>
+        <div class="row g-4" id="insight-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-placeholder"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      renderNavbar('insight');
+      renderFooter();
+
+      const allData = getInsightData();
+      const container = document.getElementById('insight-container');
+      const countEl = document.getElementById('insight-count');
+      const buttons = document.querySelectorAll('#filter-buttons .blog-pill-btn');
+
+      function renderCards(kategori) {
+        const filtered = kategori === 'semua'
+          ? allData
+          : allData.filter(item => item.category === kategori);
+
+        countEl.textContent = `Menampilkan ${filtered.length} publikasi`;
+
+        if (!filtered.length) {
+          container.innerHTML = `<div class="col-12"><div class="bento-card text-center py-5 text-muted">Belum ada publikasi untuk kategori ini.</div></div>`;
+          return;
+        }
+
+        container.innerHTML = filtered.map(item => `
+          <div class="col-md-6 col-lg-4">
+            <article class="blog-article-card">
+              <div class="blog-article-thumb">
+                <span class="blog-cat-tag">${item.badgeLabel}</span>
+                <img src="${resolveAsset(item.image)}" alt="${item.title}" loading="lazy">
+              </div>
+              <div class="p-4 pt-3 d-flex flex-column flex-grow-1">
+                <div class="small text-muted mb-2"><i class="bi bi-calendar3 me-1 text-warning"></i>${item.date}</div>
+                <h2 class="h5 fw-bold mb-2">${item.title}</h2>
+                <p class="small text-muted mb-4 flex-grow-1">${item.summary || ''}</p>
+                <div class="pt-3 border-top">
+                  <a href="detail.html?type=${item.category}&id=${encodeURIComponent(item.id)}" class="btn btn-link text-dark fw-bold text-decoration-none p-0 small">
+                    Baca Selengkapnya <i class="bi bi-arrow-right ms-1 text-warning"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        `).join('');
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const initialKat = params.get('kat') || 'semua';
+      buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.kat === initialKat));
+      renderCards(initialKat);
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderCards(btn.dataset.kat);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

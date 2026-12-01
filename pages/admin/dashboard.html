@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CMS Admin Terpadu - IBIK 1957 Web Studio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    body {
+      background-color: #f4f6f9;
+    }
+    .studio-topbar {
+      background-color: var(--color-navy);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 1030;
+    }
+    .admin-sidebar {
+      min-height: calc(100vh - 68px);
+      background-color: var(--color-navy);
+      color: var(--color-white);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .admin-nav-btn {
+      color: rgba(255, 255, 255, 0.78);
+      border-radius: 10px;
+      padding: 11px 14px;
+      text-align: left;
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+    .admin-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--color-white);
+    }
+    .admin-nav-btn.active {
+      background: var(--color-orange);
+      color: var(--color-navy);
+      font-weight: 700;
+    }
+    .studio-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .section-divider {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+    .form-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .form-control, .form-select {
+      border-radius: 10px;
+      border-color: #cbd5e1;
+      font-size: 0.875rem;
+      padding: 0.55rem 0.85rem;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--color-navy);
+      box-shadow: 0 0 0 3px rgba(11, 17, 32, 0.08);
+    }
+    .repeater-item {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      position: relative;
+      transition: border-color 0.2s ease;
+    }
+    .repeater-item:hover {
+      border-color: #cbd5e1;
+    }
+    .img-preview-thumb {
+      width: 100%;
+      height: 140px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+    }
+    .avatar-preview-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
+      background: #e2e8f0;
+      flex-shrink: 0;
+    }
+    .list-item-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      transition: all 0.2s ease;
+    }
+    .list-item-card:hover {
+      background: #ffffff;
+      border-color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-dark studio-topbar py-3 sticky-top">
+    <div class="container-fluid px-3 px-lg-4">
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-sm btn-outline-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-label="Menu CMS">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <span class="navbar-brand fw-bold mb-0 fs-6 fs-md-5 d-flex align-items-center gap-2">
+          <i class="bi bi-grid-1x2-fill text-warning"></i>
+          <span>ADMINISTRATOR</span>
+       
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <a href="../../index.html" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light rounded-pill px-3">
+          <i class="bi bi-eye me-1"></i><span class="d-none d-sm-inline">Lihat Website</span>
+        </a>
+        <button id="logout-btn" class="btn btn-sm btn-danger rounded-pill px-3">
+          <i class="bi bi-box-arrow-right me-1"></i><span class="d-none d-sm-inline">Keluar</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Offcanvas Sidebar -->
+  <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="mobileSidebar" style="background-color: var(--color-navy) !important; max-width: 280px;">
+    <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
+      <h5 class="offcanvas-title text-white fw-bold fs-6">Menu Pengaturan Konten</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-2" id="mobile-nav-container"></div>
+  </div>
+
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Desktop Sidebar -->
+      <aside class="col-lg-3 col-xl-2 p-3 admin-sidebar d-none d-lg-flex flex-column gap-2" id="desktop-nav-container"></aside>
+
+      <!-- Main Workspace -->
+      <main class="col-lg-9 col-xl-10 p-3 p-md-4 p-xl-5">
+
+        <!-- ==================== TAB 1: BERANDA ==================== -->
+        <section id="tab-home" class="admin-tab">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+              <h1 class="h4 fw-bold mb-1">Editor Halaman Utama (Beranda)</h1>
+              <p class="small text-muted mb-0">Atur teks sambutan utama, statistik kampus, narasi profil singkat, dan kartu keunggulan.</p>
+            </div>
+            <button type="button" class="btn btn-ibik-primary px-4" onclick="saveHomeText()">
+              <i class="bi bi-check2-circle me-1"></i>Simpan Perubahan Beranda
+            </button>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="studio-card p-4 h-100">
+                <div class="section-divider">1. Heading</div>
+                <div class="mb-3">
+                  <label class="form-label">Badge Pengumuman Atas</label>
+                  <input type="text" id="hero-badge" class="form-control" placeholder="Contoh: Penerimaan Mahasiswa Baru 2026/2027">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Judul Utama (H1)</label>
+                  <textarea id="hero-title" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Deskripsi Singkat</label>
+                  <textarea id="hero-subtitle" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="section-divider mt-4">Statistik Sorotan Hero</div>
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label">Label Statistik 1</label>
+                    <input type="text" id="hero-stat1" class="form-control">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label">Label Statistik 2</label>
+                    <input type="text" id="hero-stat2" class="form-control">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label">Angka & Label 3</label>
+                    <div class="input-group">
+                      <input type="text" id="hero-stat3-num" class="form-control" style="max-width: 72px;" placeholder="100%">
+                      <input type="text" id="hero-stat3-label" class="form-control" placeholder="Label">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="studio-card p-4 h-100">
+                <div class="section-divider">2. Bagian Tentang IBIK 1957</div>
+                <div class="row g-3 mb-3">
+                  <div class="col-8">
+                    <label class="form-label">Label Kecil (Eyebrow)</label>
+                    <input type="text" id="tentang-eyebrow" class="form-control">
+                  </div>
+                  <div class="col-4">
+                    <label class="form-label">Tahun Berdiri</label>
+                    <input type="text" id="tentang-year" class="form-control">
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Judul Tentang IBIK</label>
+                  <input type="text" id="tentang-title" class="form-control">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Tagline Lencana Foto</label>
+                  <input type="text" id="tentang-tagline" class="form-control">
+                </div>
+                <div class="mb-0">
+                  <label class="form-label">Narasi Tentang IBIK</label>
+                  <textarea id="tentang-desc" class="form-control" rows="4"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="studio-card p-4">
+                <div class="section-divider">3. Empat Kartu Keunggulan Kampus</div>
+                <div class="row g-3" id="keunggulan-editor"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: PROFIL & KODE ETIK ==================== -->
+        <section id="tab-profil" class="admin-tab d-none">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+              <h1 class="h4 fw-bold mb-1">Editor Profil Institusi, Rektorat & Kode Etik</h1>
+              <p class="small text-muted mb-0">Kelola sejarah, visi & misi, daftar pimpinan rektorat, serta kode etik sivitas akademika.</p>
+            </div>
+            <button type="button" class="btn btn-ibik-primary px-4" onclick="saveProfilData()">
+              <i class="bi bi-check2-circle me-1"></i>Simpan Profil & Kode Etik
+            </button>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="studio-card p-4 h-100">
+                <div class="section-divider">Sejarah, Visi, Misi & Tujuan</div>
+                <div class="mb-3">
+                  <label class="form-label">Sejarah Singkat Institusi</label>
+                  <textarea id="prof-sejarah" class="form-control" rows="4"></textarea>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Visi Institusi</label>
+                  <textarea id="prof-visi" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Daftar Misi <span class="text-muted fw-normal">(1 baris = 1 poin misi)</span></label>
+                  <textarea id="prof-misi" class="form-control" rows="4"></textarea>
+                </div>
+                <div class="mb-0">
+                  <label class="form-label">Tujuan & Sasaran <span class="text-muted fw-normal">(1 baris = 1 poin tujuan)</span></label>
+                  <textarea id="prof-tujuan" class="form-control" rows="4"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="studio-card p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="section-divider mb-0 border-0 pb-0">Pimpinan Rektorat</div>
+                  <button type="button" class="btn btn-sm btn-ibik-dark rounded-pill px-3" onclick="addPimpinanRow()">
+                    <i class="bi bi-plus-lg me-1"></i>Tambah Pimpinan
+                  </button>
+                </div>
+                <div id="pimpinan-repeater" class="d-flex flex-column gap-3"></div>
+              </div>
+
+              <div class="studio-card p-4">
+                <div class="section-divider">Editor Kode Etik Civitas Akademika</div>
+                <div class="mb-3">
+                  <label class="form-label">Pilih Kategori Kode Etik</label>
+                  <select id="ke-role-select" class="form-select" onchange="loadKodeEtikRole()">
+                    <option value="mahasiswa">Kode Etik Mahasiswa</option>
+                    <option value="dosen">Kode Etik Dosen</option>
+                    <option value="karyawan">Kode Etik Karyawan / Tendik</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Subjudul Halaman</label>
+                  <input type="text" id="ke-edit-subtitle" class="form-control">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Pengantar Ketentuan</label>
+                  <textarea id="ke-edit-intro" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="mb-0">
+                  <label class="form-label">Butir Pedoman Perilaku <span class="text-muted fw-normal">(1 baris = 1 butir)</span></label>
+                  <textarea id="ke-edit-points" class="form-control" rows="4"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: FAKULTAS & DOSEN ==================== -->
+        <section id="tab-fakultas" class="admin-tab d-none">
+          <div class="mb-4">
+            <h1 class="h4 fw-bold mb-1">Manajemen Fakultas, Program Studi & Dosen</h1>
+            <p class="small text-muted mb-0">Data fakultas otomatis tampil di menu navigasi utama, halaman depan, dan halaman detail fakultas.</p>
+          </div>
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="studio-card p-4">
+                <h2 class="h5 fw-bold mb-3" id="fak-form-title">Tambah / Edit Fakultas</h2>
+                <form id="fakultas-form">
+                  <input type="hidden" id="fak-edit-index" value="-1">
+
+                  <div class="section-divider">Identitas Fakultas & Dekan</div>
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-8">
+                      <label class="form-label">Nama Fakultas</label>
+                      <input type="text" id="fak-name" class="form-control" placeholder="Contoh: Fakultas Ilmu Komputer" required>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label">Singkatan</label>
+                      <input type="text" id="fak-short" class="form-control" placeholder="FASILKOM" required>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Tagline Singkat Fakultas</label>
+                    <input type="text" id="fak-tagline" class="form-control" placeholder="Contoh: Mencetak Talenta Digital Unggul & Inovatif" required>
+                  </div>
+
+                  <div class="row g-3 mb-4 align-items-end">
+                    <div class="col-md-7">
+                      <label class="form-label">Nama Dekan & Gelar</label>
+                      <input type="text" id="fak-dekan" class="form-control" placeholder="Filda Anggelia, S.Kom., MMSI" required>
+                    </div>
+                    <div class="col-md-5">
+                      <label class="form-label">Foto Dekan</label>
+                      <div class="d-flex align-items-center gap-2">
+                        <img id="fak-dekan-preview" src="../../assets/images/logo.jpg" class="avatar-preview-thumb" alt="Foto Dekan">
+                        <div class="w-100">
+                          <input type="file" id="fak-dekan-file" class="form-control form-control-sm" accept="image/*" onchange="previewSingleFile(this, 'fak-dekan-preview', 'fak-dekan-photo')">
+                          <input type="hidden" id="fak-dekan-photo" value="assets/images/logo.jpg">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Kaprodi Repeater -->
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="section-divider mb-0 border-0 pb-0">Daftar Ketua Program Studi (Kaprodi)</div>
+                    <button type="button" class="btn btn-sm btn-outline-dark rounded-pill" onclick="addKaprodiRow()">
+                      <i class="bi bi-plus-lg"></i> Kaprodi
+                    </button>
+                  </div>
+                  <div id="kaprodi-repeater" class="d-flex flex-column gap-2 mb-4"></div>
+
+                  <!-- Prodi Repeater -->
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="section-divider mb-0 border-0 pb-0">Daftar Program Studi</div>
+                    <button type="button" class="btn btn-sm btn-outline-dark rounded-pill" onclick="addProdiRow()">
+                      <i class="bi bi-plus-lg"></i> Prodi
+                    </button>
+                  </div>
+                  <div id="prodi-repeater" class="d-flex flex-column gap-2 mb-4"></div>
+
+                  <!-- Dosen Repeater -->
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="section-divider mb-0 border-0 pb-0">Daftar Dosen Tetap</div>
+                    <button type="button" class="btn btn-sm btn-outline-dark rounded-pill" onclick="addDosenRow()">
+                      <i class="bi bi-plus-lg"></i> Dosen
+                    </button>
+                  </div>
+                  <div id="dosen-repeater" class="d-flex flex-column gap-2 mb-4"></div>
+
+                  <div class="d-flex gap-2 pt-2 border-top">
+                    <button type="submit" class="btn btn-ibik-primary flex-grow-1">
+                      <i class="bi bi-check2-circle me-1"></i>Simpan Fakultas
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4" onclick="resetFakForm()">Batal</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="studio-card p-4">
+                <h2 class="h5 fw-bold mb-3">Daftar Fakultas Aktif</h2>
+                <div id="fakultas-list" class="d-flex flex-column gap-3"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: BIRO & LEMBAGA ==================== -->
+        <section id="tab-biro" class="admin-tab d-none">
+          <div class="mb-4">
+            <h1 class="h4 fw-bold mb-1">Manajemen Biro & Lembaga Institusi</h1>
+            <p class="small text-muted mb-0">Kelola informasi unit kerja (BAAK, BAUK, LPBP, LPM, LPK) beserta daftar layanannya.</p>
+          </div>
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <div class="studio-card p-4">
+                <h2 class="h5 fw-bold mb-3" id="biro-form-title">Tambah / Edit Biro & Lembaga</h2>
+                <form id="biro-form">
+                  <input type="hidden" id="biro-edit-index" value="-1">
+                  <div class="row g-3 mb-3">
+                    <div class="col-5">
+                      <label class="form-label">Singkatan Unit</label>
+                      <input type="text" id="biro-name-input" class="form-control" placeholder="BAAK" required>
+                    </div>
+                    <div class="col-7">
+                      <label class="form-label">Ikon Bootstrap</label>
+                      <div class="input-group">
+                        <span class="input-group-text bg-light"><i id="biro-icon-preview" class="bi bi-building"></i></span>
+                        <input type="text" id="biro-icon-input" class="form-control" placeholder="bi-mortarboard" value="bi-building" oninput="document.getElementById('biro-icon-preview').className = 'bi ' + (this.value.trim() || 'bi-building')">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Nama Lengkap Unit</label>
+                    <input type="text" id="biro-full-input" class="form-control" placeholder="Biro Administrasi Akademik & Kemahasiswaan" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Deskripsi Tugas & Fungsi</label>
+                    <textarea id="biro-desc-input" class="form-control" rows="3" required></textarea>
+                  </div>
+                  <div class="mb-4">
+                    <label class="form-label">Daftar Layanan Unit <span class="text-muted fw-normal">(1 baris = 1 layanan)</span></label>
+                    <textarea id="biro-layanan-input" class="form-control" rows="4" placeholder="Registrasi Mahasiswa Baru&#10;Pengelolaan Jadwal Perkuliahan"></textarea>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-ibik-primary flex-grow-1">Simpan Biro / Lembaga</button>
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-3" onclick="resetBiroForm()">Batal</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="studio-card p-4">
+                <h2 class="h5 fw-bold mb-3">Daftar Biro & Lembaga Aktif</h2>
+                <div id="biro-admin-list" class="d-flex flex-column gap-3"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 5: BERITA KAMPUS ==================== -->
+        <section id="tab-berita" class="admin-tab d-none">
+          <div class="mb-4">
+            <h1 class="h4 fw-bold mb-1">Manajemen Blog Berita & Prestasi Kampus</h1>
+            <p class="small text-muted mb-0">Publikasikan artikel berita terbaru, prestasi mahasiswa, dan pengumuman akademik.</p>
+          </div>
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <div class="studio-card p-4">
+                <h2 class="h5 fw-bold mb-3" id="berita-form-title">Tulis / Edit Berita Kampus</h2>
+                <form id="berita-form">
+                  <input type="hidden" id="berita-edit-index" value="-1">
+                  <div class="mb-3">
+                    <label class="form-label">Judul Berita</label>
+                    <input type="text" id="berita-title" class="form-control" placeholder="Judul artikel berita..." required>
+                  </div>
+                  <div class="row g-3 mb-3">
+                    <div class="col-6">
+                      <label class="form-label">Kategori</label>
+                      <select id="berita-cat" class="form-select">
+                        <option value="Akademik">Akademik</option>
+                        <option value="Prestasi">Prestasi</option>
+                        <option value="Kemahasiswaan">Kemahasiswaan</option>
+                        <option value="Kerjasama">Kerjasama</option>
+                      </select>
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label">Tanggal Publikasi</label>
+                      <input type="date" id="berita-date-picker" class="form-control" required>
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Gambar Sampul</label>
+                    <img id="berita-img-preview" src="../../assets/images/gedung.jpg" class="img-preview-thumb mb-2" alt="Preview Sampul Berita">
+                    <input type="file" id="berita-img-file" class="form-control form-control-sm mb-2" accept="image/*" onchange="previewSingleFile(this, 'berita-img-preview', 'berita-img-url')">
+                    <input type="text" id="berita-img-url" class="form-control form-control-sm" value="assets/images/gedung.jpg" placeholder="Atau tempel URL gambar..." oninput="updatePreviewFromUrl(this.value, 'berita-img-preview')">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Ringkasan Singkat (Excerpt)</label>
+                    <textarea id="berita-excerpt" class="form-control" rows="2" placeholder="Ringkasan 1-2 kalimat yang tampil di kartu berita..." required></textarea>
+                  </div>
+                  <div class="mb-4">
+                    <label class="form-label">Isi Artikel Lengkap</label>
+                    <textarea id="berita-content" class="form-control" rows="5" placeholder="Tulis isi lengkap berita di sini..." required></textarea>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-ibik-primary flex-grow-1">Publikasikan Berita</button>
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-3" onclick="resetBeritaForm()">Batal</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="studio-card p-4">
+                <h2 class="h5 fw-bold mb-3">Daftar Artikel Terpublikasi</h2>
+                <div id="berita-admin-list" class="d-flex flex-column gap-3"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 6: ORMAWA & UKM ==================== -->
+        <section id="tab-ormawa" class="admin-tab d-none">
+          <div class="mb-4">
+            <h1 class="h4 fw-bold mb-1">Manajemen Kegiatan Himpunan & UKM (Ormawa)</h1>
+            <p class="small text-muted mb-0">Kelola daftar organisasi mahasiswa serta dokumentasi program kerja dan kegiatan Ormawa.</p>
+          </div>
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <div class="studio-card p-4 mb-4">
+                <h2 class="h5 fw-bold mb-3" id="ormawa-form-title">Tambah / Edit Kegiatan Ormawa</h2>
+                <form id="ormawa-form">
+                  <input type="hidden" id="ormawa-edit-index" value="-1">
+                  <div class="row g-3 mb-3">
+                    <div class="col-7">
+                      <label class="form-label">Penyelenggara (Himpunan / UKM)</label>
+                      <select id="ormawa-org-select" class="form-select"></select>
+                    </div>
+                    <div class="col-5">
+                      <label class="form-label">Tanggal Kegiatan</label>
+                      <input type="date" id="ormawa-date-picker" class="form-control" required>
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Judul Kegiatan</label>
+                    <input type="text" id="ormawa-title" class="form-control" placeholder="Nama kegiatan atau program kerja..." required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Foto Dokumentasi</label>
+                    <img id="ormawa-img-preview" src="../../assets/images/gedung.jpg" class="img-preview-thumb mb-2" alt="Preview Foto Ormawa">
+                    <input type="file" id="ormawa-img-file" class="form-control form-control-sm mb-2" accept="image/*" onchange="previewSingleFile(this, 'ormawa-img-preview', 'ormawa-img-url')">
+                    <input type="text" id="ormawa-img-url" class="form-control form-control-sm" value="assets/images/gedung.jpg" placeholder="Atau tempel URL gambar..." oninput="updatePreviewFromUrl(this.value, 'ormawa-img-preview')">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Ringkasan Kegiatan</label>
+                    <textarea id="ormawa-excerpt" class="form-control" rows="2" required></textarea>
+                  </div>
+                  <div class="mb-4">
+                    <label class="form-label">Deskripsi Lengkap Kegiatan</label>
+                    <textarea id="ormawa-content" class="form-control" rows="4" required></textarea>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-ibik-primary flex-grow-1">Simpan Kegiatan</button>
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-3" onclick="resetOrmawaForm()">Batal</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="studio-card p-4">
+                <div class="section-divider">Tambah Organisasi Baru (Himpunan / UKM)</div>
+                <form id="new-org-form" class="row g-2">
+                  <div class="col-6">
+                    <input type="text" id="new-org-name" class="form-control" placeholder="Nama (mis. UKM Mechatronika)" required>
+                  </div>
+                  <div class="col-4">
+                    <select id="new-org-type" class="form-select">
+                      <option value="Himpunan">Himpunan</option>
+                      <option value="UKM">UKM</option>
+                    </select>
+                  </div>
+                  <div class="col-2 d-grid">
+                    <button type="submit" class="btn btn-ibik-dark" title="Tambah Organisasi"><i class="bi bi-plus-lg"></i></button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="studio-card p-4">
+                <h2 class="h5 fw-bold mb-3">Daftar Kegiatan Ormawa Aktif</h2>
+                <div id="ormawa-admin-list" class="d-flex flex-column gap-3"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 7: PEDOMAN, LAYANAN & KONTAK ==================== -->
+        <section id="tab-sistem" class="admin-tab d-none">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+              <h1 class="h4 fw-bold mb-1">Pedoman Dokumen, Layanan Digital & Kontak Kampus</h1>
+              <p class="small text-muted mb-0">Atur tautan portal sistem kampus, kontak admisi, dan dokumen pedoman resmi.</p>
+            </div>
+            <button type="button" class="btn btn-ibik-primary px-4" onclick="saveKontakLayanan()">
+              <i class="bi bi-check2-circle me-1"></i>Simpan Layanan & Kontak
+            </button>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="studio-card p-4 h-100">
+                <div class="section-divider">Informasi Kontak & Peta Kampus</div>
+                <div class="mb-3">
+                  <label class="form-label">Alamat Lengkap Kampus</label>
+                  <input type="text" id="set-address" class="form-control">
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-6">
+                    <label class="form-label">Telepon</label>
+                    <input type="text" id="set-phone" class="form-control">
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label">WhatsApp Admisi (628...)</label>
+                    <input type="text" id="set-wa" class="form-control">
+                  </div>
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-6">
+                    <label class="form-label">Email Resmi</label>
+                    <input type="email" id="set-email" class="form-control">
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label">URL Instagram</label>
+                    <input type="url" id="set-ig" class="form-control">
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Jam Operasional</label>
+                  <input type="text" id="set-hours" class="form-control">
+                </div>
+                <div class="mb-0">
+                  <label class="form-label">Google Maps Embed URL (iframe src)</label>
+                  <input type="text" id="set-maps" class="form-control">
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="studio-card p-4 h-100">
+                <div class="section-divider">Portal Layanan Digital Eksternal</div>
+                <div id="layanan-editor-list" class="d-flex flex-column gap-3"></div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="studio-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="section-divider mb-0 border-0 pb-0">Daftar Dokumen Pedoman Resmi</div>
+                  <button type="button" class="btn btn-ibik-dark btn-sm rounded-pill px-3" onclick="addPedomanItem()">
+                    <i class="bi bi-plus-lg me-1"></i>Tambah Dokumen
+                  </button>
+                </div>
+                <div id="pedoman-editor-list" class="row g-3"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 8: PUBLISH & BACKUP ==================== -->
+        <section id="tab-publish" class="admin-tab d-none">
+          <div class="mb-4">
+            <h1 class="h4 fw-bold mb-1">Publikasi Permanen, Backup JSON & Keamanan Admin</h1>
+            <p class="small text-muted mb-0">Ekspor hasil edit menjadi file <code>data.js</code> siap unggah atau cadangkan seluruh konfigurasi website.</p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="studio-card p-4 h-100">
+                <div class="bento-icon-amber mb-3"><i class="bi bi-cloud-arrow-up-fill"></i></div>
+                <h2 class="h5 fw-bold mb-2">Publikasikan ke Hosting (Export <code>data.js</code>)</h2>
+                <p class="small text-muted mb-4">
+                  Perubahan di CMS ini langsung tersimpan otomatis di browser Anda. Untuk membuat perubahan tampil permanen bagi seluruh pengunjung di server hosting, unduh file <strong>data.js</strong> hasil generate lalu gantikan file <code>js/data.js</code> di folder website.
+                </p>
+                <button type="button" class="btn btn-ibik-primary" onclick="downloadGeneratedDataJS()">
+                  <i class="bi bi-filetype-js me-1"></i>Download File js/data.js Terbaru
+                </button>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="studio-card p-4 h-100">
+                <div class="bento-icon-amber mb-3"><i class="bi bi-database-down"></i></div>
+                <h2 class="h5 fw-bold mb-2">Backup & Restore Database (.JSON)</h2>
+                <p class="small text-muted mb-3">
+                  Simpan cadangan seluruh konten website ke komputer Anda atau pulihkan dari file backup JSON sebelumnya.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <button type="button" class="btn btn-ibik-dark btn-sm" onclick="downloadBackupJSON()">
+                    <i class="bi bi-download me-1"></i>Export Backup JSON
+                  </button>
+                  <label class="btn btn-ibik-outline btn-sm mb-0" style="cursor: pointer;">
+                    <i class="bi bi-upload me-1"></i>Import Backup JSON
+                    <input type="file" id="import-json-input" accept=".json" class="d-none" onchange="importBackupJSON(event)">
+                  </label>
+                </div>
+                <hr>
+                <button type="button" class="btn btn-outline-danger btn-sm rounded-pill" onclick="resetAllData()">
+                  <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Seluruh Konten ke Default Awal
+                </button>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="studio-card p-4">
+                <h2 class="h5 fw-bold mb-3">Ubah Kredensial Login Admin</h2>
+                <form id="creds-form" class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Email Admin Baru</label>
+                    <input type="email" id="new-admin-email" class="form-control" value="admin@ibik.ac.id" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Password Baru</label>
+                    <input type="password" id="new-admin-pass" class="form-control" placeholder="Minimal 6 karakter" minlength="6" required>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-ibik-dark btn-sm">Perbarui Akun Admin</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+    <div id="studioToast" class="toast align-items-center text-bg-dark border-0 rounded-4 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bi bi-check-circle-fill text-warning fs-5"></i>
+          <span id="studioToastMsg">Perubahan berhasil disimpan!</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/data.js"></script>
+  <script>
+    const session = JSON.parse(localStorage.getItem('ibik_admin_session') || 'null');
+    if (!session || !session.loggedIn) {
+      window.location.replace('login.html');
+    }
+
+    const MENU_ITEMS = [
+      { id: 'tab-home', icon: 'bi-house-door', label: 'Beranda Utama' },
+      { id: 'tab-profil', icon: 'bi-building-check', label: 'Profil & Kode Etik' },
+      { id: 'tab-fakultas', icon: 'bi-mortarboard', label: 'Fakultas & Dosen' },
+      { id: 'tab-biro', icon: 'bi-diagram-3', label: 'Biro & Lembaga' },
+      { id: 'tab-berita', icon: 'bi-newspaper', label: 'Berita Kampus' },
+      { id: 'tab-ormawa', icon: 'bi-people', label: 'Ormawa & UKM' },
+      { id: 'tab-sistem', icon: 'bi-sliders', label: 'Pedoman & Kontak' },
+      { id: 'tab-publish', icon: 'bi-cloud-arrow-up', label: 'Publish & Backup' }
+    ];
+
+    const BULAN_ID = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    let activeTabId = 'tab-home';
+    const toastInstance = new bootstrap.Toast(document.getElementById('studioToast'), { delay: 3000 });
+
+    function notify(msg) {
+      document.getElementById('studioToastMsg').textContent = msg;
+      toastInstance.show();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function resolvePreviewPath(src) {
+      if (!src) return '../../assets/images/logo.jpg';
+      if (src.startsWith('data:') || src.startsWith('http://') || src.startsWith('https://') || src.startsWith('../../')) {
+        return src;
+      }
+      return '../../' + src;
+    }
+
+    function previewSingleFile(fileInput, imgPreviewId, hiddenOrUrlInputId) {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        document.getElementById(imgPreviewId).src = ev.target.result;
+        if (hiddenOrUrlInputId) {
+          document.getElementById(hiddenOrUrlInputId).value = ev.target.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updatePreviewFromUrl(url, imgPreviewId) {
+      document.getElementById(imgPreviewId).src = resolvePreviewPath(url.trim());
+    }
+
+    function formatIsoToIndoDate(isoStr) {
+      if (!isoStr) return '';
+      const [y, m, d] = isoStr.split('-');
+      if (!y || !m || !d) return isoStr;
+      return `${parseInt(d, 10)} ${BULAN_ID[parseInt(m, 10) - 1]} ${y}`;
+    }
+
+    function parseIndoDateToIso(indoStr) {
+      if (!indoStr) return new Date().toISOString().slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(indoStr)) return indoStr;
+      const parts = indoStr.trim().split(/\s+/);
+      if (parts.length === 3) {
+        const day = parts[0].padStart(2, '0');
+        const monthIdx = BULAN_ID.findIndex(b => b.toLowerCase() === parts[1].toLowerCase());
+        const year = parts[2];
+        if (monthIdx >= 0 && year.length === 4) {
+          return `${year}-${String(monthIdx + 1).padStart(2, '0')}-${day}`;
+        }
+      }
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function renderAdminMenus() {
+      const html = `
+        <div class="small text-uppercase text-white-50 fw-bold px-2 mt-1 mb-1">Modul Konten Website</div>
+        ${MENU_ITEMS.map(m => `
+          <button type="button" class="admin-nav-btn ${m.id === activeTabId ? 'active' : ''}" onclick="switchTab('${m.id}')">
+            <i class="bi ${m.icon}"></i><span>${m.label}</span>
+          </button>
+        `).join('')}
+      `;
+      document.getElementById('desktop-nav-container').innerHTML = html;
+      document.getElementById('mobile-nav-container').innerHTML = html;
+    }
+
+    function switchTab(tabId) {
+      activeTabId = tabId;
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.add('d-none'));
+      document.getElementById(tabId).classList.remove('d-none');
+      renderAdminMenus();
+      const offcanvasEl = document.getElementById('mobileSidebar');
+      const bsOff = bootstrap.Offcanvas.getInstance(offcanvasEl);
+      if (bsOff) bsOff.hide();
+    }
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      localStorage.removeItem('ibik_admin_session');
+      window.location.href = 'login.html';
+    });
+
+    // ==================== 1. BERANDA ====================
+    function loadHomeEditor() {
+      const data = getSiteData();
+      document.getElementById('hero-badge').value = data.hero.badge || '';
+      document.getElementById('hero-title').value = data.hero.title || '';
+      document.getElementById('hero-subtitle').value = data.hero.subtitle || '';
+      document.getElementById('hero-stat1').value = data.hero.stat1Label || '';
+      document.getElementById('hero-stat2').value = data.hero.stat2Label || '';
+      document.getElementById('hero-stat3-num').value = data.hero.stat3Num || '100%';
+      document.getElementById('hero-stat3-label').value = data.hero.stat3Label || '';
+
+      document.getElementById('tentang-eyebrow').value = data.tentang.eyebrow || '';
+      document.getElementById('tentang-year').value = data.tentang.year || '1957';
+      document.getElementById('tentang-title').value = data.tentang.title || '';
+      document.getElementById('tentang-tagline').value = data.tentang.tagline || '';
+      document.getElementById('tentang-desc').value = data.tentang.desc || '';
+
+      document.getElementById('keunggulan-editor').innerHTML = data.keunggulan.map((k, i) => `
+        <div class="col-md-6">
+          <div class="repeater-item h-100">
+            <div class="row g-2 mb-2">
+              <div class="col-7">
+                <label class="form-label">Kartu #${i + 1} - Judul</label>
+                <input type="text" id="keung-title-${i}" class="form-control" value="${escapeHtml(k.title)}">
+              </div>
+              <div class="col-5">
+                <label class="form-label">Ikon (bi-*)</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-white"><i id="keung-icon-prev-${i}" class="bi ${escapeHtml(k.icon || 'bi-stars')}"></i></span>
+                  <input type="text" id="keung-icon-${i}" class="form-control" value="${escapeHtml(k.icon || 'bi-stars')}" oninput="document.getElementById('keung-icon-prev-${i}').className = 'bi ' + (this.value.trim() || 'bi-stars')">
+                </div>
+              </div>
+            </div>
+            <label class="form-label">Deskripsi Keunggulan</label>
+            <textarea id="keung-desc-${i}" class="form-control" rows="2">${escapeHtml(k.desc)}</textarea>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveHomeText() {
+      const data = getSiteData();
+      data.hero.badge = document.getElementById('hero-badge').value.trim();
+      data.hero.title = document.getElementById('hero-title').value.trim();
+      data.hero.subtitle = document.getElementById('hero-subtitle').value.trim();
+      data.hero.stat1Label = document.getElementById('hero-stat1').value.trim();
+      data.hero.stat2Label = document.getElementById('hero-stat2').value.trim();
+      data.hero.stat3Num = document.getElementById('hero-stat3-num').value.trim();
+      data.hero.stat3Label = document.getElementById('hero-stat3-label').value.trim();
+
+      data.tentang.eyebrow = document.getElementById('tentang-eyebrow').value.trim();
+      data.tentang.year = document.getElementById('tentang-year').value.trim();
+      data.tentang.title = document.getElementById('tentang-title').value.trim();
+      data.tentang.tagline = document.getElementById('tentang-tagline').value.trim();
+      data.tentang.desc = document.getElementById('tentang-desc').value.trim();
+
+      data.keunggulan.forEach((k, i) => {
+        k.title = document.getElementById(`keung-title-${i}`).value.trim();
+        k.icon = document.getElementById(`keung-icon-${i}`).value.trim();
+        k.desc = document.getElementById(`keung-desc-${i}`).value.trim();
+      });
+      saveSiteData(data);
+      notify('Perubahan Halaman Beranda berhasil disimpan!');
+    }
+
+    // ==================== 2. PROFIL & KODE ETIK ====================
+    function createPimpinanRowHtml(p = { name: '', role: '', photo: 'assets/images/logo.jpg' }) {
+      const uid = 'pim-' + Math.random().toString(36).slice(2, 8);
+      return `
+        <div class="repeater-item pimpinan-row">
+          <div class="d-flex gap-3 align-items-start">
+            <img id="${uid}-img" src="${resolvePreviewPath(p.photo)}" class="avatar-preview-thumb mt-1" alt="Foto Pimpinan">
+            <div class="flex-grow-1">
+              <div class="row g-2 mb-2">
+                <div class="col-sm-6">
+                  <label class="form-label">Nama Lengkap & Gelar</label>
+                  <input type="text" class="form-control pim-name" value="${escapeHtml(p.name)}" placeholder="Nama Pimpinan">
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label">Jabatan Rektorat</label>
+                  <input type="text" class="form-control pim-role" value="${escapeHtml(p.role)}" placeholder="Contoh: Rektor">
+                </div>
+              </div>
+              <div class="row g-2 align-items-center">
+                <div class="col-sm-6">
+                  <input type="file" class="form-control form-control-sm" accept="image/*" onchange="previewSingleFile(this, '${uid}-img', '${uid}-url')">
+                </div>
+                <div class="col-sm-6">
+                  <input type="text" id="${uid}-url" class="form-control form-control-sm pim-photo" value="${escapeHtml(p.photo)}" placeholder="URL Foto" oninput="updatePreviewFromUrl(this.value, '${uid}-img')">
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-danger rounded-circle" onclick="this.closest('.pimpinan-row').remove()" title="Hapus Pimpinan">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function addPimpinanRow() {
+      document.getElementById('pimpinan-repeater').insertAdjacentHTML('beforeend', createPimpinanRowHtml());
+    }
+
+    function loadProfilEditor() {
+      const data = getSiteData();
+      document.getElementById('prof-sejarah').value = data.profil.sejarah || '';
+      document.getElementById('prof-visi').value = data.profil.visi || '';
+      document.getElementById('prof-misi').value = (data.profil.misi || []).join('\n');
+      document.getElementById('prof-tujuan').value = (data.profil.tujuan || []).join('\n');
+
+      const pimpinanList = data.profil.pimpinan || [];
+      document.getElementById('pimpinan-repeater').innerHTML = pimpinanList.length
+        ? pimpinanList.map(p => createPimpinanRowHtml(p)).join('')
+        : createPimpinanRowHtml();
+
+      loadKodeEtikRole();
+    }
+
+    function loadKodeEtikRole() {
+      const data = getSiteData();
+      const role = document.getElementById('ke-role-select').value;
+      const item = data.kodeEtik[role] || {};
+      document.getElementById('ke-edit-subtitle').value = item.subtitle || '';
+      document.getElementById('ke-edit-intro').value = item.intro || '';
+      document.getElementById('ke-edit-points').value = (item.points || []).join('\n');
+    }
+
+    function saveProfilData() {
+      const data = getSiteData();
+      data.profil.sejarah = document.getElementById('prof-sejarah').value.trim();
+      data.profil.visi = document.getElementById('prof-visi').value.trim();
+      data.profil.misi = document.getElementById('prof-misi').value.split('\n').map(s => s.trim()).filter(Boolean);
+      data.profil.tujuan = document.getElementById('prof-tujuan').value.split('\n').map(s => s.trim()).filter(Boolean);
+
+      const pimpinanRows = document.querySelectorAll('#pimpinan-repeater .pimpinan-row');
+      data.profil.pimpinan = Array.from(pimpinanRows).map((row, i) => ({
+        name: row.querySelector('.pim-name').value.trim(),
+        role: row.querySelector('.pim-role').value.trim() || 'Pimpinan Rektorat',
+        photo: row.querySelector('.pim-photo').value.trim() || `https://i.pravatar.cc/300?img=${50 + i}`
+      })).filter(p => p.name);
+
+      const role = document.getElementById('ke-role-select').value;
+      data.kodeEtik[role].subtitle = document.getElementById('ke-edit-subtitle').value.trim();
+      data.kodeEtik[role].intro = document.getElementById('ke-edit-intro').value.trim();
+      data.kodeEtik[role].points = document.getElementById('ke-edit-points').value.split('\n').map(s => s.trim()).filter(Boolean);
+
+      saveSiteData(data);
+      notify('Profil Institusi & Kode Etik berhasil disimpan!');
+    }
+
+    // ==================== 3. FAKULTAS & DOSEN ====================
+    function createKaprodiRowHtml(k = { name: '', role: '' }) {
+      return `
+        <div class="repeater-item kaprodi-row py-2 px-3">
+          <div class="row g-2 align-items-center">
+            <div class="col-sm-5">
+              <input type="text" class="form-control form-control-sm kap-name" value="${escapeHtml(k.name)}" placeholder="Nama Kaprodi & Gelar">
+            </div>
+            <div class="col-sm-6">
+              <input type="text" class="form-control form-control-sm kap-role" value="${escapeHtml(k.role)}" placeholder="Jabatan (mis. Kaprodi S1 Informatika)">
+            </div>
+            <div class="col-sm-1 text-end">
+              <button type="button" class="btn btn-sm btn-outline-danger border-0" onclick="this.closest('.kaprodi-row').remove()" title="Hapus">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function createProdiRowHtml(p = { name: '', desc: '', career: [] }) {
+      const careerStr = Array.isArray(p.career) ? p.career.join(', ') : (p.career || '');
+      return `
+        <div class="repeater-item prodi-row">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="badge bg-white text-dark border">Program Studi</span>
+            <button type="button" class="btn btn-sm btn-outline-danger border-0 py-0" onclick="this.closest('.prodi-row').remove()">
+              <i class="bi bi-trash"></i> Hapus
+            </button>
+          </div>
+          <div class="mb-2">
+            <input type="text" class="form-control form-control-sm prodi-name" value="${escapeHtml(p.name)}" placeholder="Nama Program Studi (mis. S1 Teknik Informatika)">
+          </div>
+          <div class="mb-2">
+            <textarea class="form-control form-control-sm prodi-desc" rows="2" placeholder="Deskripsi singkat fokus keilmuan prodi...">${escapeHtml(p.desc)}</textarea>
+          </div>
+          <div>
+            <input type="text" class="form-control form-control-sm prodi-career" value="${escapeHtml(careerStr)}" placeholder="Prospek karier (pisahkan dengan koma, mis. Software Engineer, Data Analyst)">
+          </div>
+        </div>
+      `;
+    }
+
+    function createDosenRowHtml(d = { name: '', bidang: '', link: '' }) {
+      return `
+        <div class="repeater-item dosen-row py-2 px-3">
+          <div class="row g-2 align-items-center">
+            <div class="col-sm-4">
+              <input type="text" class="form-control form-control-sm dos-name" value="${escapeHtml(d.name)}" placeholder="Nama Dosen">
+            </div>
+            <div class="col-sm-4">
+              <input type="text" class="form-control form-control-sm dos-bidang" value="${escapeHtml(d.bidang)}" placeholder="Bidang Keahlian">
+            </div>
+            <div class="col-sm-3">
+              <input type="url" class="form-control form-control-sm dos-link" value="${escapeHtml(d.link)}" placeholder="URL Scholar/SINTA">
+            </div>
+            <div class="col-sm-1 text-end">
+              <button type="button" class="btn btn-sm btn-outline-danger border-0" onclick="this.closest('.dosen-row').remove()" title="Hapus">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addKaprodiRow() {
+      document.getElementById('kaprodi-repeater').insertAdjacentHTML('beforeend', createKaprodiRowHtml());
+    }
+
+    function addProdiRow() {
+      document.getElementById('prodi-repeater').insertAdjacentHTML('beforeend', createProdiRowHtml());
+    }
+
+    function addDosenRow() {
+      document.getElementById('dosen-repeater').insertAdjacentHTML('beforeend', createDosenRowHtml());
+    }
+
+    function initDefaultFakultasRepeaters() {
+      document.getElementById('kaprodi-repeater').innerHTML = createKaprodiRowHtml();
+      document.getElementById('prodi-repeater').innerHTML = createProdiRowHtml();
+      document.getElementById('dosen-repeater').innerHTML = createDosenRowHtml();
+    }
+
+    function renderFakultasList() {
+      const data = getSiteData();
+      document.getElementById('fakultas-list').innerHTML = data.fakultas.map((f, idx) => `
+        <div class="list-item-card d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div>
+            <span class="badge bg-warning text-dark mb-1">${escapeHtml(f.shortName)}</span>
+            <h3 class="h6 fw-bold mb-1">${escapeHtml(f.name)}</h3>
+            <div class="small text-muted">Dekan: ${escapeHtml(f.dekan.name)} &bull; ${f.prodi.length} Prodi &bull; ${f.dosen.length} Dosen</div>
+          </div>
+          <div class="d-flex gap-2">
+            <a href="../../pages/fakultas/detail.html?fak=${encodeURIComponent(f.id)}" target="_blank" class="btn btn-sm btn-outline-dark rounded-pill">Lihat</a>
+            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" onclick="editFak(${idx})">Edit</button>
+            <button type="button" class="btn btn-sm btn-outline-danger rounded-pill" onclick="deleteFak(${idx})">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('fakultas-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const data = getSiteData();
+      const idx = parseInt(document.getElementById('fak-edit-index').value, 10);
+      const name = document.getElementById('fak-name').value.trim();
+      const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+      const kaprodi = Array.from(document.querySelectorAll('#kaprodi-repeater .kaprodi-row')).map((row, i) => ({
+        name: row.querySelector('.kap-name').value.trim(),
+        role: row.querySelector('.kap-role').value.trim() || 'Ketua Program Studi',
+        photo: `https://i.pravatar.cc/300?img=${15 + i}`
+      })).filter(k => k.name);
+
+      const prodi = Array.from(document.querySelectorAll('#prodi-repeater .prodi-row')).map(row => {
+        const pName = row.querySelector('.prodi-name').value.trim();
+        const pDesc = row.querySelector('.prodi-desc').value.trim();
+        const pCareer = row.querySelector('.prodi-career').value.trim();
+        const careerList = pCareer ? pCareer.split(',').map(c => c.trim()).filter(Boolean) : ['Profesional Spesialis', 'Konsultan'];
+        return {
+          slug: (pName || 'prodi').toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+          name: pName,
+          desc: pDesc,
+          fullDesc: pDesc,
+          career: careerList
+        };
+      }).filter(p => p.name);
+
+      const dosen = Array.from(document.querySelectorAll('#dosen-repeater .dosen-row')).map(row => ({
+        name: row.querySelector('.dos-name').value.trim(),
+        bidang: row.querySelector('.dos-bidang').value.trim() || 'Dosen Tetap',
+        link: row.querySelector('.dos-link').value.trim() || 'https://scholar.google.com'
+      })).filter(d => d.name);
+
+      const fakObj = {
+        id: idx >= 0 ? data.fakultas[idx].id : id,
+        name,
+        shortName: document.getElementById('fak-short').value.trim(),
+        tagline: document.getElementById('fak-tagline').value.trim(),
+        dekan: {
+          name: document.getElementById('fak-dekan').value.trim(),
+          role: `Dekan ${name}`,
+          photo: document.getElementById('fak-dekan-photo').value || 'assets/images/logo.jpg'
+        },
+        kaprodi,
+        prodi,
+        dosen
+      };
+
+      if (idx >= 0) data.fakultas[idx] = fakObj;
+      else data.fakultas.push(fakObj);
+
+      saveSiteData(data);
+      resetFakForm();
+      renderFakultasList();
+      notify('Data fakultas berhasil disimpan dan otomatis tampil di website!');
+    });
+
+    function editFak(idx) {
+      const f = getSiteData().fakultas[idx];
+      document.getElementById('fak-edit-index').value = idx;
+      document.getElementById('fak-form-title').textContent = 'Edit Fakultas';
+      document.getElementById('fak-name').value = f.name;
+      document.getElementById('fak-short').value = f.shortName;
+      document.getElementById('fak-tagline').value = f.tagline;
+      document.getElementById('fak-dekan').value = f.dekan.name;
+
+      const dekanPhoto = f.dekan.photo || 'assets/images/logo.jpg';
+      document.getElementById('fak-dekan-photo').value = dekanPhoto;
+      document.getElementById('fak-dekan-preview').src = resolvePreviewPath(dekanPhoto);
+
+      document.getElementById('kaprodi-repeater').innerHTML = (f.kaprodi && f.kaprodi.length)
+        ? f.kaprodi.map(k => createKaprodiRowHtml(k)).join('')
+        : createKaprodiRowHtml();
+
+      document.getElementById('prodi-repeater').innerHTML = (f.prodi && f.prodi.length)
+        ? f.prodi.map(p => createProdiRowHtml(p)).join('')
+        : createProdiRowHtml();
+
+      document.getElementById('dosen-repeater').innerHTML = (f.dosen && f.dosen.length)
+        ? f.dosen.map(d => createDosenRowHtml(d)).join('')
+        : createDosenRowHtml();
+
+      document.getElementById('fakultas-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function deleteFak(idx) {
+      if (!confirm('Hapus fakultas ini dari website?')) return;
+      const data = getSiteData();
+      data.fakultas.splice(idx, 1);
+      saveSiteData(data);
+      renderFakultasList();
+      notify('Fakultas berhasil dihapus.');
+    }
+
+    function resetFakForm() {
+      document.getElementById('fakultas-form').reset();
+      document.getElementById('fak-edit-index').value = '-1';
+      document.getElementById('fak-form-title').textContent = 'Tambah / Edit Fakultas';
+      document.getElementById('fak-dekan-photo').value = 'assets/images/logo.jpg';
+      document.getElementById('fak-dekan-preview').src = '../../assets/images/logo.jpg';
+      initDefaultFakultasRepeaters();
+    }
+
+    // ==================== 4. BIRO & LEMBAGA ====================
+    function renderBiroAdminList() {
+      const list = getSiteData().biro || [];
+      document.getElementById('biro-admin-list').innerHTML = list.map((b, idx) => `
+        <div class="list-item-card d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div>
+            <span class="badge bg-dark text-warning mb-1"><i class="bi ${escapeHtml(b.icon || 'bi-building')} me-1"></i>${escapeHtml(b.name)}</span>
+            <h3 class="h6 fw-bold mb-1">${escapeHtml(b.fullName)}</h3>
+            <div class="small text-muted">${(b.layanan || []).length} layanan terdaftar</div>
+          </div>
+          <div class="d-flex gap-2">
+            <a href="../../pages/biro-lembaga/detail.html?id=${encodeURIComponent(b.id)}" target="_blank" class="btn btn-sm btn-outline-dark rounded-pill">Lihat</a>
+            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" onclick="editBiro(${idx})">Edit</button>
+            <button type="button" class="btn btn-sm btn-outline-danger rounded-pill" onclick="deleteBiro(${idx})">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('biro-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const data = getSiteData();
+      const idx = parseInt(document.getElementById('biro-edit-index').value, 10);
+      const name = document.getElementById('biro-name-input').value.trim();
+      const desc = document.getElementById('biro-desc-input').value.trim();
+      const obj = {
+        id: idx >= 0 ? data.biro[idx].id : name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        name,
+        fullName: document.getElementById('biro-full-input').value.trim(),
+        icon: document.getElementById('biro-icon-input').value.trim() || 'bi-building',
+        shortDesc: desc.slice(0, 120),
+        desc,
+        layanan: document.getElementById('biro-layanan-input').value.split('\n').map(s => s.trim()).filter(Boolean)
+      };
+      if (idx >= 0) data.biro[idx] = obj;
+      else data.biro.push(obj);
+      saveSiteData(data);
+      resetBiroForm();
+      renderBiroAdminList();
+      notify('Data Biro & Lembaga berhasil disimpan!');
+    });
+
+    function editBiro(idx) {
+      const b = getSiteData().biro[idx];
+      document.getElementById('biro-edit-index').value = idx;
+      document.getElementById('biro-form-title').textContent = 'Edit Biro & Lembaga';
+      document.getElementById('biro-name-input').value = b.name;
+      document.getElementById('biro-icon-input').value = b.icon || 'bi-building';
+      document.getElementById('biro-icon-preview').className = 'bi ' + (b.icon || 'bi-building');
+      document.getElementById('biro-full-input').value = b.fullName;
+      document.getElementById('biro-desc-input').value = b.desc;
+      document.getElementById('biro-layanan-input').value = (b.layanan || []).join('\n');
+    }
+
+    function deleteBiro(idx) {
+      if (!confirm('Hapus unit Biro/Lembaga ini?')) return;
+      const data = getSiteData();
+      data.biro.splice(idx, 1);
+      saveSiteData(data);
+      renderBiroAdminList();
+      notify('Unit Biro/Lembaga dihapus.');
+    }
+
+    function resetBiroForm() {
+      document.getElementById('biro-form').reset();
+      document.getElementById('biro-edit-index').value = '-1';
+      document.getElementById('biro-icon-preview').className = 'bi bi-building';
+      document.getElementById('biro-form-title').textContent = 'Tambah / Edit Biro & Lembaga';
+    }
+
+    // ==================== 5. BERITA KAMPUS ====================
+    function renderBeritaAdminList() {
+      const list = getSiteData().berita || [];
+      document.getElementById('berita-admin-list').innerHTML = list.map((b, idx) => `
+        <div class="list-item-card d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div class="d-flex align-items-center gap-3" style="max-width: 72%;">
+            <img src="${resolvePreviewPath(b.image)}" alt="" style="width: 64px; height: 64px; object-fit: cover; border-radius: 10px; flex-shrink: 0;">
+            <div class="overflow-hidden">
+              <span class="badge bg-warning text-dark me-1">${escapeHtml(b.category)}</span>
+              <span class="small text-muted">${escapeHtml(b.date)}</span>
+              <h3 class="h6 fw-bold mb-1 mt-1 text-truncate">${escapeHtml(b.title)}</h3>
+              <div class="small text-muted text-truncate">${escapeHtml(b.excerpt)}</div>
+            </div>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" onclick="editBerita(${idx})">Edit</button>
+            <button type="button" class="btn btn-sm btn-outline-danger rounded-pill" onclick="deleteBerita(${idx})">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('berita-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const data = getSiteData();
+      const idx = parseInt(document.getElementById('berita-edit-index').value, 10);
+      const isoDate = document.getElementById('berita-date-picker').value;
+      const obj = {
+        id: idx >= 0 ? data.berita[idx].id : 'b-' + Date.now(),
+        title: document.getElementById('berita-title').value.trim(),
+        category: document.getElementById('berita-cat').value,
+        date: formatIsoToIndoDate(isoDate),
+        image: document.getElementById('berita-img-url').value.trim() || 'assets/images/gedung.jpg',
+        excerpt: document.getElementById('berita-excerpt').value.trim(),
+        content: document.getElementById('berita-content').value.trim()
+      };
+      if (idx >= 0) data.berita[idx] = obj;
+      else data.berita.unshift(obj);
+      saveSiteData(data);
+      resetBeritaForm();
+      renderBeritaAdminList();
+      notify('Artikel Berita Kampus berhasil dipublikasikan!');
+    });
+
+    function editBerita(idx) {
+      const b = getSiteData().berita[idx];
+      document.getElementById('berita-edit-index').value = idx;
+      document.getElementById('berita-form-title').textContent = 'Edit Artikel Berita';
+      document.getElementById('berita-title').value = b.title;
+      document.getElementById('berita-cat').value = b.category;
+      document.getElementById('berita-date-picker').value = parseIndoDateToIso(b.date);
+      document.getElementById('berita-img-url').value = b.image;
+      document.getElementById('berita-img-preview').src = resolvePreviewPath(b.image);
+      document.getElementById('berita-excerpt').value = b.excerpt;
+      document.getElementById('berita-content').value = b.content;
+    }
+
+    function deleteBerita(idx) {
+      if (!confirm('Hapus artikel berita ini?')) return;
+      const data = getSiteData();
+      data.berita.splice(idx, 1);
+      saveSiteData(data);
+      renderBeritaAdminList();
+      notify('Artikel berita dihapus.');
+    }
+
+    function resetBeritaForm() {
+      document.getElementById('berita-form').reset();
+      document.getElementById('berita-date-picker').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('berita-img-url').value = 'assets/images/gedung.jpg';
+      document.getElementById('berita-img-preview').src = '../../assets/images/gedung.jpg';
+      document.getElementById('berita-edit-index').value = '-1';
+      document.getElementById('berita-form-title').textContent = 'Tulis / Edit Berita Kampus';
+    }
+
+    // ==================== 6. ORMAWA & UKM ====================
+    function populateAdminOrgSelect() {
+      const orgs = getSiteData().ormawaList || [];
+      document.getElementById('ormawa-org-select').innerHTML = orgs.map(o => `
+        <option value="${escapeHtml(o.name)}" data-type="${escapeHtml(o.type)}">${escapeHtml(o.name)} (${escapeHtml(o.type)})</option>
+      `).join('');
+    }
+
+    function renderOrmawaAdminList() {
+      const list = getSiteData().ormawaActivities || [];
+      document.getElementById('ormawa-admin-list').innerHTML = list.map((act, idx) => `
+        <div class="list-item-card d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <div class="d-flex align-items-center gap-3" style="max-width: 72%;">
+            <img src="${resolvePreviewPath(act.image)}" alt="" style="width: 64px; height: 64px; object-fit: cover; border-radius: 10px; flex-shrink: 0;">
+            <div class="overflow-hidden">
+              <span class="badge bg-dark text-warning me-1">${escapeHtml(act.orgName)}</span>
+              <span class="badge bg-white text-dark border me-1">${escapeHtml(act.orgType)}</span>
+              <span class="small text-muted">${escapeHtml(act.date)}</span>
+              <h3 class="h6 fw-bold mb-1 mt-1 text-truncate">${escapeHtml(act.title)}</h3>
+              <div class="small text-muted text-truncate">${escapeHtml(act.excerpt)}</div>
+            </div>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" onclick="editOrmawa(${idx})">Edit</button>
+            <button type="button" class="btn btn-sm btn-outline-danger rounded-pill" onclick="deleteOrmawa(${idx})">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('new-org-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const data = getSiteData();
+      const name = document.getElementById('new-org-name').value.trim();
+      const type = document.getElementById('new-org-type').value;
+      if (!data.ormawaList.some(o => o.name.toLowerCase() === name.toLowerCase())) {
+        data.ormawaList.push({ name, type });
+        saveSiteData(data);
+        populateAdminOrgSelect();
+        notify(`Organisasi ${name} ditambahkan!`);
+      }
+      this.reset();
+    });
+
+    document.getElementById('ormawa-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const data = getSiteData();
+      const idx = parseInt(document.getElementById('ormawa-edit-index').value, 10);
+      const sel = document.getElementById('ormawa-org-select');
+      const orgName = sel.value;
+      const orgType = sel.options[sel.selectedIndex]?.dataset?.type || 'UKM';
+      const isoDate = document.getElementById('ormawa-date-picker').value;
+
+      const obj = {
+        id: idx >= 0 ? data.ormawaActivities[idx].id : 'act-' + Date.now(),
+        orgName,
+        orgType,
+        date: formatIsoToIndoDate(isoDate),
+        title: document.getElementById('ormawa-title').value.trim(),
+        image: document.getElementById('ormawa-img-url').value.trim() || 'assets/images/gedung.jpg',
+        excerpt: document.getElementById('ormawa-excerpt').value.trim(),
+        content: document.getElementById('ormawa-content').value.trim()
+      };
+      if (idx >= 0) data.ormawaActivities[idx] = obj;
+      else data.ormawaActivities.unshift(obj);
+      saveSiteData(data);
+      resetOrmawaForm();
+      renderOrmawaAdminList();
+      notify('Kegiatan Ormawa berhasil disimpan!');
+    });
+
+    function editOrmawa(idx) {
+      const act = getSiteData().ormawaActivities[idx];
+      document.getElementById('ormawa-edit-index').value = idx;
+      document.getElementById('ormawa-form-title').textContent = 'Edit Kegiatan Ormawa';
+      document.getElementById('ormawa-org-select').value = act.orgName;
+      document.getElementById('ormawa-date-picker').value = parseIndoDateToIso(act.date);
+      document.getElementById('ormawa-title').value = act.title;
+      document.getElementById('ormawa-img-url').value = act.image;
+      document.getElementById('ormawa-img-preview').src = resolvePreviewPath(act.image);
+      document.getElementById('ormawa-excerpt').value = act.excerpt;
+      document.getElementById('ormawa-content').value = act.content;
+    }
+
+    function deleteOrmawa(idx) {
+      if (!confirm('Hapus kegiatan Ormawa ini?')) return;
+      const data = getSiteData();
+      data.ormawaActivities.splice(idx, 1);
+      saveSiteData(data);
+      renderOrmawaAdminList();
+      notify('Kegiatan Ormawa dihapus.');
+    }
+
+    function resetOrmawaForm() {
+      document.getElementById('ormawa-form').reset();
+      document.getElementById('ormawa-date-picker').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('ormawa-img-url').value = 'assets/images/gedung.jpg';
+      document.getElementById('ormawa-img-preview').src = '../../assets/images/gedung.jpg';
+      document.getElementById('ormawa-edit-index').value = '-1';
+      document.getElementById('ormawa-form-title').textContent = 'Tambah / Edit Kegiatan Ormawa';
+    }
+
+    // ==================== 7. PEDOMAN, LAYANAN & KONTAK ====================
+    function loadSistemEditor() {
+      const data = getSiteData();
+      const k = data.kontak || {};
+      document.getElementById('set-address').value = k.address || '';
+      document.getElementById('set-phone').value = k.phone || '';
+      document.getElementById('set-wa').value = k.whatsapp || '';
+      document.getElementById('set-email').value = k.email || '';
+      document.getElementById('set-ig').value = k.instagram || '';
+      document.getElementById('set-hours').value = k.hours || '';
+      document.getElementById('set-maps').value = k.mapsEmbed || '';
+
+      document.getElementById('layanan-editor-list').innerHTML = (data.layanan || []).map((l, i) => `
+        <div class="repeater-item">
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <label class="form-label">Nama Portal</label>
+              <input type="text" id="lay-title-${i}" class="form-control fw-bold" value="${escapeHtml(l.title)}">
+            </div>
+            <div class="col-6">
+              <label class="form-label">URL Tautan</label>
+              <input type="url" id="lay-url-${i}" class="form-control" value="${escapeHtml(l.url)}">
+            </div>
+          </div>
+          <label class="form-label">Keterangan Singkat</label>
+          <input type="text" id="lay-desc-${i}" class="form-control" value="${escapeHtml(l.desc)}">
+        </div>
+      `).join('');
+
+      renderPedomanEditor();
+    }
+
+    function renderPedomanEditor() {
+      const data = getSiteData();
+      document.getElementById('pedoman-editor-list').innerHTML = (data.pedoman || []).map((p, i) => `
+        <div class="col-md-6">
+          <div class="repeater-item h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-warning text-dark">Dokumen #${i + 1}</span>
+              <button type="button" class="btn btn-sm btn-outline-danger border-0 py-0" onclick="removePedomanItem(${i})">
+                <i class="bi bi-trash"></i> Hapus
+              </button>
+            </div>
+            <div class="row g-2 mb-2">
+              <div class="col-6">
+                <label class="form-label">Kategori</label>
+                <input type="text" id="ped-cat-${i}" class="form-control" value="${escapeHtml(p.category)}" placeholder="Kategori">
+              </div>
+              <div class="col-6">
+                <label class="form-label">Tahun</label>
+                <input type="text" id="ped-year-${i}" class="form-control" value="${escapeHtml(p.year)}" placeholder="Tahun">
+              </div>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Judul Dokumen</label>
+              <input type="text" id="ped-title-${i}" class="form-control fw-bold" value="${escapeHtml(p.title)}" placeholder="Judul Dokumen">
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Deskripsi Singkat</label>
+              <input type="text" id="ped-desc-${i}" class="form-control" value="${escapeHtml(p.desc)}" placeholder="Deskripsi singkat">
+            </div>
+            <div>
+              <label class="form-label">Tautan File PDF</label>
+              <input type="text" id="ped-file-${i}" class="form-control" value="${escapeHtml(p.file)}" placeholder="URL File PDF (atau #)">
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addPedomanItem() {
+      const data = getSiteData();
+      data.pedoman.push({
+        id: 'ped-' + Date.now(),
+        category: 'Akademik',
+        title: 'Dokumen Pedoman Baru',
+        desc: 'Deskripsi dokumen pedoman resmi kampus.',
+        year: '2026',
+        file: '#'
+      });
+      saveSiteData(data);
+      renderPedomanEditor();
+    }
+
+    function removePedomanItem(idx) {
+      const data = getSiteData();
+      data.pedoman.splice(idx, 1);
+      saveSiteData(data);
+      renderPedomanEditor();
+    }
+
+    function saveKontakLayanan() {
+      const data = getSiteData();
+      data.kontak = {
+        address: document.getElementById('set-address').value.trim(),
+        phone: document.getElementById('set-phone').value.trim(),
+        whatsapp: document.getElementById('set-wa').value.trim(),
+        email: document.getElementById('set-email').value.trim(),
+        instagram: document.getElementById('set-ig').value.trim(),
+        hours: document.getElementById('set-hours').value.trim(),
+        mapsEmbed: document.getElementById('set-maps').value.trim()
+      };
+
+      (data.layanan || []).forEach((l, i) => {
+        l.title = document.getElementById(`lay-title-${i}`).value.trim();
+        l.url = document.getElementById(`lay-url-${i}`).value.trim();
+        l.desc = document.getElementById(`lay-desc-${i}`).value.trim();
+      });
+
+      (data.pedoman || []).forEach((p, i) => {
+        p.category = document.getElementById(`ped-cat-${i}`).value.trim();
+        p.year = document.getElementById(`ped-year-${i}`).value.trim();
+        p.title = document.getElementById(`ped-title-${i}`).value.trim();
+        p.desc = document.getElementById(`ped-desc-${i}`).value.trim();
+        p.file = document.getElementById(`ped-file-${i}`).value.trim();
+      });
+
+      saveSiteData(data);
+      notify('Pengaturan Pedoman, Layanan Digital & Kontak berhasil disimpan!');
+    }
+
+    // ==================== 8. PUBLISH, BACKUP & SECURITY ====================
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadGeneratedDataJS() {
+      const data = getSiteData();
+      const jsContent = `const STORAGE_KEY = 'ibik_site_config_v2';\n\nconst DEFAULT_SITE_DATA = ${JSON.stringify(data, null, 2)};\n\n` +
+        `function mergeWithDefaults(saved, defaults) {\n` +
+        `  if (Array.isArray(defaults)) return Array.isArray(saved) ? saved : JSON.parse(JSON.stringify(defaults));\n` +
+        `  if (defaults && typeof defaults === 'object') {\n` +
+        `    const result = {};\n` +
+        `    const keys = new Set([...Object.keys(defaults), ...(saved && typeof saved === 'object' ? Object.keys(saved) : [])]);\n` +
+        `    keys.forEach(key => {\n` +
+        `      result[key] = (saved && saved[key] !== undefined && saved[key] !== null) ? mergeWithDefaults(saved[key], defaults[key]) : JSON.parse(JSON.stringify(defaults[key]));\n` +
+        `    });\n` +
+        `    return result;\n` +
+        `  }\n` +
+        `  return saved !== undefined ? saved : defaults;\n` +
+        `}\n\n` +
+        `function getSiteData() {\n` +
+        `  try {\n` +
+        `    const raw = localStorage.getItem(STORAGE_KEY);\n` +
+        `    if (raw) return mergeWithDefaults(JSON.parse(raw), DEFAULT_SITE_DATA);\n` +
+        `  } catch (e) {}\n` +
+        `  const clone = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));\n` +
+        `  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(clone)); } catch (e) {}\n` +
+        `  return clone;\n` +
+        `}\n\n` +
+        `function saveSiteData(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }\n` +
+        `function resetSiteData() { localStorage.removeItem(STORAGE_KEY); return getSiteData(); }\n` +
+        `function getInsightData() {\n` +
+        `  const data = getSiteData();\n` +
+        `  const beritaItems = (data.berita || []).map(b => ({ id: b.id, category: 'berita', badgeLabel: b.category || 'Berita', title: b.title, date: b.date, image: b.image, summary: b.excerpt, content: b.content }));\n` +
+        `  const ormawaItems = (data.ormawaActivities || []).map(o => ({ id: o.id, category: 'ormawa', badgeLabel: o.orgName || 'Ormawa', title: o.title, date: o.date, image: o.image, summary: o.excerpt, content: o.content }));\n` +
+        `  return [...beritaItems, ...ormawaItems];\n` +
+        `}\n`;
+      triggerDownload('data.js', jsContent, 'application/javascript;charset=utf-8');
+      notify('File data.js siap diunggah ke folder js/data.js!');
+    }
+
+    function downloadBackupJSON() {
+      const data = getSiteData();
+      triggerDownload('ibik1957-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(data, null, 2), 'application/json');
+      notify('Backup JSON berhasil diunduh!');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const merged = mergeWithDefaults(parsed, DEFAULT_SITE_DATA);
+          saveSiteData(merged);
+          initAllEditors();
+          notify('Backup JSON berhasil dipulihkan ke website!');
+        } catch (err) {
+          alert('Format file JSON tidak valid.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllData() {
+      if (!confirm('Kembalikan seluruh konten website ke pengaturan awal?')) return;
+      resetSiteData();
+      initAllEditors();
+      notify('Seluruh data berhasil direset ke pengaturan awal.');
+    }
+
+    document.getElementById('creds-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = document.getElementById('new-admin-email').value.trim();
+      const password = document.getElementById('new-admin-pass').value.trim();
+      localStorage.setItem('ibik_admin_creds', JSON.stringify({ email, password }));
+      this.reset();
+      document.getElementById('new-admin-email').value = email;
+      notify('Email & Password Admin berhasil diperbarui!');
+    });
+
+    function initAllEditors() {
+      renderAdminMenus();
+      loadHomeEditor();
+      loadProfilEditor();
+      initDefaultFakultasRepeaters();
+      renderFakultasList();
+      renderBiroAdminList();
+      resetBeritaForm();
+      renderBeritaAdminList();
+      populateAdminOrgSelect();
+      resetOrmawaForm();
+      renderOrmawaAdminList();
+      loadSistemEditor();
+    }
+
+    initAllEditors();
+  </script>
+</body>
+</html>

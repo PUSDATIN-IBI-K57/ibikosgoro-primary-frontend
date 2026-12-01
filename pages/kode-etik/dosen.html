@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kode Etik Dosen - IBIK 1957</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header id="header-placeholder"></header>
+
+  <main>
+    <section class="page-header-modern">
+      <div class="hero-grid-pattern"></div>
+      <div class="container position-relative">
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb mb-0 small">
+            <li class="breadcrumb-item"><a href="../../index.html" class="text-white-50 text-decoration-none">Beranda</a></li>
+            <li class="breadcrumb-item"><a href="../pedoman/index.html" class="text-white-50 text-decoration-none">Pedoman</a></li>
+            <li class="breadcrumb-item active text-warning" aria-current="page" id="ke-breadcrumb">Kode Etik Dosen</li>
+          </ol>
+        </nav>
+        <span class="section-eyebrow-dark mb-3"><i class="bi bi-shield-check"></i> Etika & Integritas Akademik</span>
+        <h1 class="hero-title-fluid text-white mb-3" id="ke-title">Kode Etik Dosen</h1>
+        <p class="readable-text text-light-secondary mb-0" id="ke-subtitle"></p>
+      </div>
+    </section>
+
+    <section class="section-compact">
+      <div class="container">
+        <div class="d-flex flex-wrap gap-2 mb-4 nav-pills-modern">
+          <a href="mahasiswa.html" class="nav-link ">Kode Etik Mahasiswa</a>
+          <a href="dosen.html" class="nav-link active">Kode Etik Dosen</a>
+          <a href="karyawan.html" class="nav-link ">Kode Etik Karyawan</a>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <article class="bento-card">
+              <h2 class="h4 fw-bold mb-3">Ketentuan Dasar & Komitmen Etika</h2>
+              <p class="text-muted lh-lg mb-4" id="ke-intro"></p>
+              <h3 class="h6 fw-bold text-uppercase text-muted mb-3">Butir-Butir Pedoman Perilaku</h3>
+              <ul class="info-list-check mb-0" id="ke-points"></ul>
+            </article>
+          </div>
+          <div class="col-lg-4">
+            <div class="bento-card bento-featured-dark">
+              <div class="bento-icon"><i class="bi bi-award-fill"></i></div>
+              <h3 class="h5 fw-bold mb-2">Budaya Akademik Unggul</h3>
+              <p class="small mb-4">Kepatuhan terhadap kode etik merupakan fondasi utama terciptanya lingkungan pendidikan yang aman, inklusif, dan berintegritas di IBIK 1957.</p>
+              <a href="../pedoman/index.html" class="btn btn-ibik-primary btn-sm w-100">Lihat Semua Pedoman</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-placeholder"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      renderNavbar('pedoman');
+      renderFooter();
+
+      const data = getSiteData();
+      const item = (data.kodeEtik && data.kodeEtik['dosen']) || {};
+      document.getElementById('ke-title').textContent = item.title || 'Kode Etik Dosen';
+      document.getElementById('ke-breadcrumb').textContent = item.title || 'Kode Etik Dosen';
+      document.getElementById('ke-subtitle').textContent = item.subtitle || '';
+      document.getElementById('ke-intro').textContent = item.intro || '';
+      document.getElementById('ke-points').innerHTML = (item.points || []).map(pt => `<li>${pt}</li>`).join('');
+    });
+  </script>
+</body>
+</html>

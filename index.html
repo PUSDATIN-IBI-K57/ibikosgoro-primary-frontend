@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Institut Bisnis dan Informatika Kosgoro 1957 (IBIK 1957) | Kampus Bisnis & Teknologi Jakarta Selatan</title>
+  <meta name="description" content="Institut Bisnis dan Informatika Kosgoro 1957 (IBIK 1957) adalah perguruan tinggi terakreditasi BAN-PT di Lenteng Agung, Jakarta Selatan dengan Fakultas Ilmu Komputer, Fakultas Ekonomi, dan FISIP.">
+  <meta name="keywords" content="IBIK 1957, Institut Bisnis dan Informatika Kosgoro 1957, Kuliah Jakarta Selatan, Teknik Informatika, Sistem Informasi, Manajemen, Akuntansi, Ilmu Komunikasi, Administrasi Bisnis, PMB IBIK 1957">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ibi-k57.ac.id/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Institut Bisnis dan Informatika Kosgoro 1957 (IBIK 1957)">
+  <meta property="og:description" content="Bangun karier digital dan bisnis bersama ekosistem pendidikan aplikatif dan kewirausahaan di IBIK 1957 Jakarta Selatan.">
+  <meta property="og:url" content="https://ibi-k57.ac.id/">
+  <meta property="og:image" content="assets/images/gedung.jpg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root {
+      --ibik-blue: #0d4785;
+      --ibik-blue-dark: #082f5a;
+      --ibik-blue-soft: #f2f7fd;
+      --ibik-orange: #f97316;
+      --ibik-orange-hover: #ea580c;
+    }
+
+    /* =========================================
+       SECTION TENTANG KAMI (RAMPING & PRESISI)
+       ========================================= */
+    .about-slim-section {
+      background-color: #ffffff;
+      padding: 64px 0 72px;
+      position: relative;
+      z-index: 2;
+      clear: both;
+    }
+
+    .about-photo-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 275px;
+      box-shadow: 0 12px 28px rgba(13, 71, 133, 0.12);
+      background-color: var(--ibik-blue);
+    }
+
+    .about-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Aksen gelombang biru & oranye di pojok kiri bawah foto */
+    .about-photo-wave-orange {
+      position: absolute;
+      bottom: -24px;
+      left: -18px;
+      width: 155px;
+      height: 135px;
+      background: var(--ibik-orange);
+      border-top-right-radius: 110px;
+      transform: rotate(-10deg);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .about-photo-wave-blue {
+      position: absolute;
+      bottom: -28px;
+      left: -24px;
+      width: 120px;
+      height: 105px;
+      background: var(--ibik-blue);
+      border-top-right-radius: 90px;
+      transform: rotate(-10deg);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .about-eyebrow-orange {
+      color: var(--ibik-orange);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .about-heading-blue {
+      color: var(--ibik-blue);
+      font-weight: 800;
+      font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .about-body-text {
+      color: #5b6878;
+      font-size: 0.875rem;
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .btn-about-orange {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--ibik-orange);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 10px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.28);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-about-orange:hover {
+      background-color: var(--ibik-orange-hover);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* Kartu Statistik Kanan */
+    .about-stats-box {
+      background-color: var(--ibik-blue-soft);
+      border: 1px solid rgba(13, 71, 133, 0.08);
+      border-radius: 20px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .about-stat-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .about-stat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: #ffffff;
+      color: var(--ibik-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      box-shadow: 0 4px 10px rgba(13, 71, 133, 0.07);
+      flex-shrink: 0;
+    }
+
+    .about-stat-num {
+      color: var(--ibik-blue);
+      font-weight: 800;
+      font-size: 1.15rem;
+      line-height: 1.15;
+    }
+
+    .about-stat-label {
+      color: #64748b;
+      font-size: 0.78rem;
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    /* =========================================
+       SECTION PROGRAM STUDI (BIRU, PUTIH, ORANYE)
+       ========================================= */
+    .prodi-ibik-section {
+      background: linear-gradient(180deg, #0b3c70 0%, #07284d 100%);
+      position: relative;
+      z-index: 1;
+      clear: both;
+      margin-top: 0;
+      padding: 76px 0 68px;
+      overflow: hidden;
+    }
+
+    .prodi-ibik-title {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .prodi-ibik-title .accent {
+      color: var(--ibik-orange);
+    }
+
+    .prodi-ibik-sub {
+      max-width: 740px;
+      margin: 0 auto;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .prodi-ibik-track {
+      display: flex;
+      align-items: stretch;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding: 10px 4px 18px;
+    }
+
+    .prodi-ibik-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .prodi-ibik-card {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      background: #ffffff;
+      border: 1px solid rgba(13, 71, 133, 0.12);
+      border-top: 4px solid var(--ibik-orange);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: 0 14px 30px rgba(4, 21, 43, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    @media (min-width: 768px) {
+      .prodi-ibik-card {
+        flex: 0 0 calc(50% - 10px);
+      }
+    }
+
+    @media (min-width: 992px) {
+      .prodi-ibik-card {
+        flex: 0 0 calc(33.333% - 13.34px);
+      }
+    }
+
+    .prodi-ibik-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(4, 21, 43, 0.35);
+    }
+
+    .prodi-ibik-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .prodi-ibik-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--ibik-blue-soft);
+      border: 1px solid rgba(13, 71, 133, 0.14);
+      color: var(--ibik-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .prodi-ibik-card-title {
+      color: var(--ibik-blue);
+      font-weight: 800;
+      font-size: 1.15rem;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .prodi-ibik-desc {
+      color: #526071;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin-bottom: 16px;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .prodi-ibik-points {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .prodi-ibik-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: #334155;
+      font-size: 0.83rem;
+      line-height: 1.45;
+    }
+
+    .prodi-ibik-points i {
+      color: var(--ibik-orange);
+      font-size: 0.95rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .prodi-ibik-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .btn-ibik-card-daftar {
+      background: var(--ibik-orange);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--ibik-orange);
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-ibik-card-daftar:hover {
+      background: var(--ibik-orange-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-ibik-card-detail {
+      background: #ffffff;
+      color: var(--ibik-blue);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--ibik-blue);
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-ibik-card-detail:hover {
+      background: var(--ibik-blue);
+      color: #ffffff;
+    }
+
+    .prodi-ibik-nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .prodi-ibik-nav-btn:hover {
+      background: var(--ibik-orange);
+      border-color: var(--ibik-orange);
+      color: #ffffff;
+    }
+
+    .prodi-ibik-scrollbar {
+      margin-top: 16px;
+      height: 6px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prodi-ibik-scrollbar-thumb {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 35%;
+      background: var(--ibik-orange);
+      border-radius: 999px;
+      transition: left 0.15s ease, width 0.15s ease;
+    }
+
+    /* Penyesuaian warna CTA bawah ke biru & oranye */
+    .home-cta-smooth {
+      padding-top: 64px;
+      background-color: #ffffff;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollegeOrUniversity",
+    "name": "Institut Bisnis dan Informatika Kosgoro 1957",
+    "alternateName": "IBIK 1957",
+    "url": "https://ibi-k57.ac.id/",
+    "logo": "https://ibi-k57.ac.id/assets/images/logo.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Jl. M. Kahfi II No. 33, Lenteng Agung, Jagakarsa",
+      "addressLocality": "Jakarta Selatan",
+      "addressRegion": "DKI Jakarta",
+      "postalCode": "12610",
+      "addressCountry": "ID"
+    },
+    "telephone": "+62-21-7888899",
+    "email": "info@ibi-k57.ac.id"
+  }
+  </script>
+</head>
+<body>
+  <header id="header-placeholder"></header>
+
+  <main>
+   <section class="hero-slim-ibik">
+  <div class="container position-relative">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <div class="hero-slim-eyebrow">
+          <i class="bi bi-stars"></i>
+          <span id="home-hero-badge">Penerimaan Mahasiswa Baru T.A. 2026/2027 Dibuka</span>
+        </div>
+
+        <h1 class="hero-slim-title" id="home-hero-title">
+          Bangun Karier Digital &amp; Bisnis yang Siap Menghadapi Dunia Kerja
+        </h1>
+
+        <p class="hero-slim-sub" id="home-hero-subtitle">
+          Kuliah di Institut Bisnis dan Informatika Kosgoro 1957 dengan kurikulum aplikatif, bimbingan praktisi industri, serta ekosistem kewirausahaan yang mendukung langkahmu sejak semester awal.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+          <a href="https://pmb.ibi-k57.ac.id/" target="_blank" rel="noopener" id="home-pmb-btn" class="btn-hero-orange">
+            Daftar Sekarang <i class="bi bi-arrow-right"></i>
+          </a>
+          <a href="pages/kontak/index.html" class="btn-hero-white-outline">
+            <i class="bi bi-chat-dots"></i> Konsultasi Sekarang
+          </a>
+        </div>
+
+        <div class="hero-slim-stats">
+          <div>
+            <div class="hero-stat-num"><span id="stat1-num">3</span> <span class="accent">Fakultas</span></div>
+            <div class="hero-stat-label" id="stat1-label">Ekonomi, FISIP &amp; Ilmu Komputer</div>
+          </div>
+          <div>
+            <div class="hero-stat-num"><span id="stat2-num">6</span> <span class="accent">Prodi S1</span></div>
+            <div class="hero-stat-label" id="stat2-label">Terakreditasi BAN-PT</div>
+          </div>
+          <div>
+            <div class="hero-stat-num"><span id="stat3-num">100%</span></div>
+            <div class="hero-stat-label" id="stat3-label">Praktik, Riset &amp; Inkubasi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="hero-slim-media">
+          <img id="home-hero-img" src="assets/images/gedung.jpg" alt="Gedung Kampus Institut Bisnis dan Informatika Kosgoro 1957 Jakarta Selatan">
+          <div class="hero-slim-badge-card">
+            <div class="hero-slim-badge-icon">
+              <i class="bi bi-geo-alt-fill"></i>
+            </div>
+            <div>
+              <div class="fw-bold small" style="color: #0d4785;" id="home-badge-campus-title">Kampus Strategis Jakarta Selatan</div>
+              <div class="text-muted" style="font-size: 0.76rem;" id="home-badge-campus-sub">Jl. M. Kahfi II No. 33, Lenteng Agung, Jagakarsa</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+    <section class="py-5 home-keunggulan-smooth">
+      <div class="container py-4">
+        <div class="row justify-content-between align-items-end mb-5 g-3 reveal-up">
+          <div class="col-lg-7">
+            <span class="section-eyebrow mb-2"><i class="bi bi-lightning-charge-fill" style="color: var(--ibik-orange);"></i> Keunggulan IBIK 1957</span>
+            <h2 class="display-6 fw-bold mb-0">Kenapa Memilih Kuliah di IBIK 1957?</h2>
+          </div>
+        </div>
+        <div class="row g-4 reveal-up" id="keunggulan-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION TENTANG KAMI (3 KOLOM RAMPING & PRESISI) -->
+    <section class="about-slim-section" id="tentang-ibik">
+      <div class="container">
+        <div class="row align-items-center g-4 reveal-up">
+          <!-- Kolom Kiri: Foto Gedung dengan Aksen Gelombang Biru & Oranye -->
+          <div class="col-lg-4 col-md-12">
+            <div class="about-photo-card">
+              <img id="home-about-img" src="assets/images/gedung.jpg" alt="Gedung Institut Bisnis dan Informatika Kosgoro 1957" loading="lazy">
+              <div class="about-photo-wave-orange"></div>
+              <div class="about-photo-wave-blue"></div>
+            </div>
+          </div>
+
+          <!-- Kolom Tengah: Teks Profil & Tombol Oranye -->
+          <div class="col-lg-5 col-md-7 px-lg-3">
+            <span class="about-eyebrow-orange" id="home-tentang-eyebrow">TENTANG KAMI</span>
+            <h2 class="about-heading-blue" id="home-tentang-title">
+              Institut Bisnis &amp; Informatika Kosgoro 1957
+            </h2>
+            <p class="about-body-text" id="home-tentang-desc">
+              STIMA KOSGORO sejak tahun 1990 berupaya menghasilkan sumber daya manusia yang ahli dalam manajemen, akuntansi, komunikasi, dan teknologi informasi berbasis ICT, memiliki kemampuan berbahasa Inggris, serta jiwa kewirausahaan (entrepreneur). Pada tahun 2012 resmi bertransformasi menjadi Institut Bisnis dan Informatika Kosgoro 1957 (IBIK 1957).
+            </p>
+            <a href="pages/profil/index.html" class="btn-about-orange">
+              Selengkapnya <i class="bi bi-chevron-right"></i>
+            </a>
+          </div>
+
+          <!-- Kolom Kanan: Kartu Statistik Kampus -->
+          <div class="col-lg-3 col-md-5">
+            <div class="about-stats-box">
+              <div class="about-stat-row">
+                <div class="about-stat-icon">
+                  <i class="bi bi-people-fill"></i>
+                </div>
+                <div>
+                  <div class="about-stat-num">35+</div>
+                  <div class="about-stat-label">Tahun Pengalaman</div>
+                </div>
+              </div>
+
+              <div class="about-stat-row">
+                <div class="about-stat-icon">
+                  <i class="bi bi-building-fill"></i>
+                </div>
+                <div>
+                  <div class="about-stat-num"><span id="about-stat-prodi">6</span></div>
+                  <div class="about-stat-label">Program Studi</div>
+                </div>
+              </div>
+
+              <div class="about-stat-row">
+                <div class="about-stat-icon">
+                  <i class="bi bi-person-badge-fill"></i>
+                </div>
+                <div>
+                  <div class="about-stat-num">2.000+</div>
+                  <div class="about-stat-label">Mahasiswa Aktif</div>
+                </div>
+              </div>
+
+              <div class="about-stat-row">
+                <div class="about-stat-icon">
+                  <i class="bi bi-mortarboard-fill"></i>
+                </div>
+                <div>
+                  <div class="about-stat-num">10.000+</div>
+                  <div class="about-stat-label">Alumni</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION PROGRAM STUDI (BIRU, PUTIH, ORANYE) -->
+    <section class="prodi-ibik-section" id="program-studi">
+      <div class="container position-relative reveal-up">
+        <div class="text-center mb-4">
+          <h2 class="display-5 prodi-ibik-title mb-2">
+            Program Studi <span class="accent">di IBIK 1957</span>
+          </h2>
+          <p class="prodi-ibik-sub" id="prodi-section-subtitle">
+            IBIK 1957 memiliki 3 fakultas dan 6 program studi yang dirancang mengikuti dinamika industri. Mahasiswa tidak hanya belajar teori, tetapi juga menguasai kompetensi praktis yang relevan agar siap menjadi lulusan yang paling dibutuhkan dunia kerja.
+          </p>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mb-2">
+          <button type="button" class="prodi-ibik-nav-btn" id="prodiPrevBtn" aria-label="Program studi sebelumnya">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <button type="button" class="prodi-ibik-nav-btn" id="prodiNextBtn" aria-label="Program studi berikutnya">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="prodi-ibik-track" id="prodiTrack"></div>
+
+        <div class="prodi-ibik-scrollbar" id="prodiScrollbar">
+          <div class="prodi-ibik-scrollbar-thumb" id="prodiScrollbarThumb"></div>
+        </div>
+      </div>
+    </section>
+  <section class="fasilitas-ibik-section" id="fasilitas-kampus">
+  <div class="container">
+    <div class="row align-items-end g-3 mb-4">
+      <div class="col-lg-6">
+        <h2 class="display-5 fasilitas-title mb-0">
+          Fasilitas <span class="accent">Unggulan</span>
+        </h2>
+      </div>
+    </div>
+
+    <div class="fasilitas-accordion-row" id="fasilitasAccordion">
+      <div class="fasilitas-slide is-active" role="button" tabindex="0">
+        <img src="assets/images/gedung.jpg" alt="Laboratorium Komputer & Bisnis" loading="lazy">
+       
+        <div class="fasilitas-slide-overlay">
+          <h3 class="fasilitas-slide-title">Lab Komputer &amp; Bisnis</h3>
+          <p class="fasilitas-slide-desc">Perangkat praktikum informatika, simulasi bisnis, dan studio komunikasi modern.</p>
+        </div>
+      </div>
+
+      <div class="fasilitas-slide" role="button" tabindex="0">
+        <img src="assets/images/gedung.jpg" alt="Ruang Kelas Interaktif" loading="lazy">
+       
+        <div class="fasilitas-slide-overlay">
+          <h3 class="fasilitas-slide-title">Ruang Kelas Nyaman</h3>
+          <p class="fasilitas-slide-desc">Ruang kuliah ber-AC dengan dukungan multimedia untuk diskusi dan presentasi.</p>
+        </div>
+      </div>
+
+      <div class="fasilitas-slide" role="button" tabindex="0">
+        <img src="assets/images/gedung.jpg" alt="Perpustakaan & Pusat Riset" loading="lazy">
+       
+        <div class="fasilitas-slide-overlay">
+          <h3 class="fasilitas-slide-title">Perpustakaan &amp; Riset</h3>
+          <p class="fasilitas-slide-desc">Referensi akademik, jurnal ilmiah, serta ruang baca kondusif untuk tugas akhir.</p>
+        </div>
+      </div>
+
+      <div class="fasilitas-slide" role="button" tabindex="0">
+        <img src="assets/images/gedung.jpg" alt="Student Lounge & Inkubator" loading="lazy">
+        <div class="fasilitas-slide-overlay">
+          <h3 class="fasilitas-slide-title">Student Hub &amp; Inkubasi</h3>
+          <p class="fasilitas-slide-desc">Ruang kolaborasi mahasiswa, diskusi komunitas, dan pengembangan ide bisnis.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+   <section class="cta-split-section">
+  <div class="container">
+    <div class="cta-split-grid reveal-up">
+      <div class="cta-left-banner">
+        <img src="assets/images/gedung.jpg" alt="Kampus IBIK 1957" class="cta-left-bg-img" loading="lazy">
+        <div class="cta-left-scrim"></div>
+        <div class="cta-left-content">
+          <span class="cta-left-eyebrow">Langkah Awal Masa Depanmu</span>
+          <h2 class="cta-left-title">Siap Bergabung Menjadi Bagian dari IBIK 1957?</h2>
+          <div class="cta-left-actions">
+            <a href="https://pmb.ibi-k57.ac.id/" target="_blank" rel="noopener" id="home-cta-pmb-btn" class="btn-cta-orange">
+              Daftar Online <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="pages/kontak/index.html" class="btn-cta-white-outline">
+              Hubungi Admisi
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-right-card">
+        <div>
+          <img src="assets/images/logo.jpg" alt="Tim Admisi IBIK 1957" class="cta-advisor-avatar" loading="lazy">
+          <p class="cta-advisor-text">
+            Tim Admisi IBIK 1957 siap bantu pilih prodi, info beasiswa, dan jadwal kelas karyawanmu.
+          </p>
+        </div>
+        <a href="pages/kontak/index.html" class="btn-cta-blue-pill">
+          <i class="bi bi-telephone-fill"></i> Konsultasi Admisi
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+
+  
+
+  <footer id="footer-placeholder"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    function renderHomeContent() {
+      const siteData = getSiteData();
+      const cfg = getLiveConfig();
+
+      document.getElementById('home-hero-badge').textContent = siteData.hero.badge;
+      document.getElementById('home-hero-title').textContent = siteData.hero.title;
+      document.getElementById('home-hero-subtitle').textContent = siteData.hero.subtitle;
+      document.getElementById('home-hero-img').src = resolveAsset(siteData.hero.heroImage || 'assets/images/gedung.jpg');
+      document.getElementById('home-badge-campus-title').textContent = siteData.hero.campusBadgeTitle || 'Kampus Strategis Jakarta Selatan';
+      document.getElementById('home-badge-campus-sub').textContent = siteData.hero.campusBadgeSub || cfg.CONTACT.ADDRESS;
+      document.getElementById('home-pmb-btn').href = cfg.URLS.PMB;
+      document.getElementById('home-cta-pmb-btn').href = cfg.URLS.PMB;
+
+      document.getElementById('stat1-num').textContent = siteData.fakultas.length;
+      document.getElementById('stat1-label').textContent = siteData.hero.stat1Label;
+      const totalProdi = siteData.fakultas.reduce((acc, f) => acc + f.prodi.length, 0);
+      document.getElementById('stat2-num').textContent = totalProdi;
+      document.getElementById('stat2-label').textContent = siteData.hero.stat2Label;
+      document.getElementById('stat3-num').textContent = siteData.hero.stat3Num;
+      document.getElementById('stat3-label').textContent = siteData.hero.stat3Label;
+
+      const aboutStatProdi = document.getElementById('about-stat-prodi');
+      if (aboutStatProdi) aboutStatProdi.textContent = totalProdi;
+
+      if (siteData.tentang) {
+        if (siteData.tentang.eyebrow) document.getElementById('home-tentang-eyebrow').textContent = siteData.tentang.eyebrow;
+        if (siteData.tentang.title) document.getElementById('home-tentang-title').textContent = siteData.tentang.title;
+        if (siteData.tentang.desc) document.getElementById('home-tentang-desc').textContent = siteData.tentang.desc;
+        document.getElementById('home-about-img').src = resolveAsset(siteData.tentang.aboutImage || 'assets/images/gedung.jpg');
+      }
+
+      const keunggulanGrid = document.getElementById('keunggulan-grid');
+      const colClasses = ['col-lg-6', 'col-lg-6', 'col-md-6', 'col-md-6'];
+      keunggulanGrid.innerHTML = siteData.keunggulan.map((item, idx) => `
+        <div class="${colClasses[idx] || 'col-md-6'}">
+          <article class="bento-card tilt-3d-card ${idx === 0 ? 'bento-featured-dark' : ''}">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="bento-icon mb-0"><i class="bi ${item.icon || 'bi-stars'}"></i></div>
+              <span class="badge rounded-pill" style="${idx === 0 ? 'background-color: var(--ibik-orange); color: #fff;' : 'background-color: var(--ibik-blue-soft); color: var(--ibik-blue);'}">0${idx + 1}</span>
+            </div>
+            <h3 class="h4 fw-bold mb-2">${item.title}</h3>
+            <p class="small text-muted mb-0">${item.desc}</p>
+          </article>
+        </div>
+      `).join('');
+
+      const prodiSub = document.getElementById('prodi-section-subtitle');
+      if (prodiSub) {
+        prodiSub.textContent = `IBIK 1957 memiliki ${siteData.fakultas.length} fakultas dan ${totalProdi} program studi yang dirancang mengikuti dinamika industri. Mahasiswa tidak hanya belajar teori, tetapi juga menguasai kompetensi praktis yang relevan agar siap menjadi lulusan yang paling dibutuhkan dunia kerja.`;
+      }
+
+      const prodiTrack = document.getElementById('prodiTrack');
+      const allProdi = [];
+      siteData.fakultas.forEach(f => {
+        f.prodi.forEach(p => {
+          allProdi.push({ ...p, facultyName: f.shortName, facultyId: f.id });
+        });
+      });
+
+      const defaultIcons = ['bi-laptop', 'bi-graph-up-arrow', 'bi-megaphone', 'bi-briefcase', 'bi-code-slash', 'bi-calculator'];
+
+      prodiTrack.innerHTML = allProdi.map((p, idx) => {
+        const titleText = p.name.includes('(S1)') ? p.name : `${p.name} (S1)`;
+        const bullets = Array.isArray(p.highlights) && p.highlights.length
+          ? p.highlights.slice(0, 2)
+          : [
+              `Kurikulum aplikatif & relevan dengan industri (${p.facultyName})`,
+              'Peluang karier luas & bimbingan praktisi'
+            ];
+        const iconClass = p.icon || defaultIcons[idx % defaultIcons.length];
+
+        return `
+          <article class="prodi-ibik-card">
+            <div>
+              <div class="prodi-ibik-header">
+                <div class="prodi-ibik-icon"><i class="bi ${iconClass}"></i></div>
+                <h3 class="prodi-ibik-card-title">${titleText}</h3>
+              </div>
+              <p class="prodi-ibik-desc">${p.desc}</p>
+              <ul class="prodi-ibik-points">
+                ${bullets.map(b => `<li><i class="bi bi-check-circle-fill"></i><span>${b}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div class="prodi-ibik-actions">
+              <a href="${cfg.URLS.PMB}" target="_blank" rel="noopener" class="btn-ibik-card-daftar">Daftar Sekarang</a>
+              <a href="${resolveUrl('pages/fakultas/detail.html?fak=' + p.facultyId + '#fak-prodi-grid')}" class="btn-ibik-card-detail">Lihat Detail</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      renderHomeContent();
+      renderNavbar('home');
+      renderFooter();
+      initRevealAnimations();
+      initTiltCards();
+       const fasilitasSlides = document.querySelectorAll('#fasilitasAccordion .fasilitas-slide');
+      fasilitasSlides.forEach((slide) => {
+        const activate = () => {
+          fasilitasSlides.forEach((s) => s.classList.remove('is-active'));
+          slide.classList.add('is-active');
+        };
+        slide.addEventListener('click', activate);
+        slide.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate();
+          }
+        });
+      });
+
+      const prodiTrack = document.getElementById('prodiTrack');
+      const thumb = document.getElementById('prodiScrollbarThumb');
+
+      function updateScrollbar() {
+        if (!prodiTrack || !thumb) return;
+        const maxScroll = prodiTrack.scrollWidth - prodiTrack.clientWidth;
+        if (maxScroll <= 0) {
+          thumb.style.width = '100%';
+          thumb.style.left = '0%';
+          return;
+        }
+        const thumbWidthPct = Math.max(20, (prodiTrack.clientWidth / prodiTrack.scrollWidth) * 100);
+        const scrollPct = prodiTrack.scrollLeft / maxScroll;
+        const maxLeftPct = 100 - thumbWidthPct;
+        thumb.style.width = thumbWidthPct + '%';
+        thumb.style.left = (scrollPct * maxLeftPct) + '%';
+      }
+
+      document.getElementById('prodiPrevBtn').addEventListener('click', () => {
+        const card = prodiTrack.querySelector('.prodi-ibik-card');
+        const step = card ? card.offsetWidth + 20 : prodiTrack.clientWidth * 0.8;
+        prodiTrack.scrollBy({ left: -step, behavior: 'smooth' });
+      });
+
+      document.getElementById('prodiNextBtn').addEventListener('click', () => {
+        const card = prodiTrack.querySelector('.prodi-ibik-card');
+        const step = card ? card.offsetWidth + 20 : prodiTrack.clientWidth * 0.8;
+        prodiTrack.scrollBy({ left: step, behavior: 'smooth' });
+      });
+
+      let isDown = false, startX = 0, scrollLeft = 0;
+      prodiTrack.addEventListener('mousedown', (e) => {
+        if (e.target.closest('a')) return;
+        isDown = true;
+        startX = e.pageX - prodiTrack.offsetLeft;
+        scrollLeft = prodiTrack.scrollLeft;
+      });
+      prodiTrack.addEventListener('mouseleave', () => { isDown = false; });
+      prodiTrack.addEventListener('mouseup', () => { isDown = false; });
+      prodiTrack.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - prodiTrack.offsetLeft;
+        prodiTrack.scrollLeft = scrollLeft - (x - startX) * 1.4;
+      });
+
+
+      prodiTrack.addEventListener('scroll', updateScrollbar);
+      window.addEventListener('resize', updateScrollbar);
+      window.addEventListener('storage', () => {
+        renderHomeContent();
+        renderNavbar('home');
+        renderFooter();
+        updateScrollbar();
+      });
+
+      updateScrollbar();
+    });
+
+
+    
+  </script>
+  
+</body>
+</html>

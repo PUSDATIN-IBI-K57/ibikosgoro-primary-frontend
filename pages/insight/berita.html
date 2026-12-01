@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berita & Artikel Kampus | IBIK 1957</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header id="header-placeholder"></header>
+
+  <main>
+    <section class="blog-hero-atmospheric">
+      <div class="hero-grid-pattern"></div>
+      <div class="container position-relative">
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb mb-0 small">
+            <li class="breadcrumb-item"><a href="../../index.html" class="text-white-50 text-decoration-none">Beranda</a></li>
+            <li class="breadcrumb-item active text-warning" aria-current="page">Berita & Prestasi</li>
+          </ol>
+        </nav>
+        <div class="row align-items-end g-4">
+          <div class="col-lg-8">
+            <span class="section-eyebrow-dark mb-3"><i class="bi bi-newspaper"></i> Insight & Kabar Kampus</span>
+            <h1 class="display-5 fw-bold text-white mb-3">Berita, Prestasi & Agenda IBIK 1957</h1>
+            <p class="lead text-white-50 mb-0 readable-text">
+              Ikuti perkembangan akademik, inovasi mahasiswa, kolaborasi industri, serta berbagai capaian sivitas akademika Institut Bisnis dan Informatika Kosgoro 1957.
+            </p>
+          </div>
+          <div class="col-lg-4">
+            <div class="input-group rounded-pill overflow-hidden bg-white p-1 shadow">
+              <span class="input-group-text bg-transparent border-0 ps-3 text-muted">
+                <i class="bi bi-search"></i>
+              </span>
+              <input type="text" id="berita-search" class="form-control border-0 shadow-none" placeholder="Cari berita atau topik...">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="blog-hero-fade-bottom"></div>
+    </section>
+
+    <section class="blog-flow-surface pb-5">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+          <div class="blog-filter-bar d-inline-flex flex-wrap gap-1" id="berita-filter-group">
+            <button type="button" class="blog-pill-btn active" data-cat="all">Semua Kabar</button>
+            <button type="button" class="blog-pill-btn" data-cat="Akademik">Akademik</button>
+            <button type="button" class="blog-pill-btn" data-cat="Prestasi">Prestasi</button>
+            <button type="button" class="blog-pill-btn" data-cat="Kemahasiswaan">Kemahasiswaan</button>
+            <button type="button" class="blog-pill-btn" data-cat="Kerjasama">Kerjasama</button>
+          </div>
+          <div class="small text-muted fw-medium" id="berita-count-label">Menampilkan semua artikel</div>
+        </div>
+
+        <div id="featured-berita-wrapper" class="mb-5"></div>
+        <div class="row g-4" id="berita-grid-container"></div>
+      </div>
+    </section>
+
+    <section class="blog-cta-blend">
+      <div class="container">
+        <div class="cta-startup-banner">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <span class="section-eyebrow-dark mb-3">Bergabung Bersama Kami</span>
+              <h2 class="h3 fw-bold text-white mb-2">Jadilah Bagian dari Cerita Prestasi Berikutnya</h2>
+              <p class="text-white-50 mb-0">Daftarkan dirimu pada Penerimaan Mahasiswa Baru IBIK 1957 dan kembangkan potensimu di bidang bisnis maupun teknologi.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                <a href="https://pmb.ibi-k57.ac.id/" target="_blank" rel="noopener" id="berita-pmb-btn" class="btn btn-ibik-primary rounded-pill">Daftar Sekarang</a>
+                <a href="../kontak/index.html" class="btn btn-outline-light rounded-pill">Hubungi Admisi</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal fade" id="beritaDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+        <div class="position-relative" style="height: 280px;">
+          <img id="modal-berita-img" src="" alt="" class="w-100 h-100" style="object-fit: cover;">
+          <button type="button" class="btn btn-light rounded-circle position-absolute top-0 end-0 m-3 shadow-sm" data-bs-dismiss="modal" aria-label="Tutup" style="width: 40px; height: 40px;">
+            <i class="bi bi-x-lg"></i>
+          </button>
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, #FFFFFF 100%); pointer-events: none;"></div>
+        </div>
+        <div class="modal-body px-4 px-md-5 pb-5 pt-0">
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <span class="badge rounded-pill bg-warning text-dark" id="modal-berita-cat">Kategori</span>
+            <span class="small text-muted" id="modal-berita-date">Tanggal</span>
+          </div>
+          <h2 class="h3 fw-bold mb-3" id="modal-berita-title">Judul Berita</h2>
+          <div class="text-body lh-lg mb-4" id="modal-berita-content"></div>
+          <a id="modal-berita-fullpage" href="#" class="btn btn-ibik-outline btn-sm">Buka Halaman Penuh <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="footer-placeholder"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      renderNavbar('insight');
+      renderFooter();
+
+      const cfg = getLiveConfig();
+      document.getElementById('berita-pmb-btn').href = cfg.URLS.PMB;
+
+      let activeCategory = 'all';
+      let searchKeyword = '';
+      const featuredWrapper = document.getElementById('featured-berita-wrapper');
+      const gridContainer = document.getElementById('berita-grid-container');
+      const countLabel = document.getElementById('berita-count-label');
+      const detailModal = new bootstrap.Modal(document.getElementById('beritaDetailModal'));
+
+      function openArticleModal(article) {
+        document.getElementById('modal-berita-img').src = resolveAsset(article.image);
+        document.getElementById('modal-berita-img').alt = article.title;
+        document.getElementById('modal-berita-cat').textContent = article.category || 'Berita';
+        document.getElementById('modal-berita-date').textContent = article.date || '';
+        document.getElementById('modal-berita-title').textContent = article.title;
+        document.getElementById('modal-berita-content').innerHTML = `<p>${article.content || article.excerpt}</p>`;
+        document.getElementById('modal-berita-fullpage').href = `detail.html?type=berita&id=${encodeURIComponent(article.id)}`;
+        detailModal.show();
+      }
+
+      function renderArticles() {
+        const rawArticles = getSiteData().berita || [];
+        const filtered = rawArticles.filter(item => {
+          const matchCat = activeCategory === 'all' || (item.category || '').toLowerCase() === activeCategory.toLowerCase();
+          const q = searchKeyword.trim().toLowerCase();
+          const matchSearch = !q || item.title.toLowerCase().includes(q) || (item.excerpt || '').toLowerCase().includes(q);
+          return matchCat && matchSearch;
+        });
+
+        countLabel.textContent = `Menampilkan ${filtered.length} artikel`;
+
+        if (!filtered.length) {
+          featuredWrapper.innerHTML = '';
+          gridContainer.innerHTML = `
+            <div class="col-12">
+              <div class="text-center py-5 bg-white rounded-4 border">
+                <i class="bi bi-journal-x fs-1 text-muted d-block mb-2"></i>
+                <h3 class="h5 fw-bold mb-1">Artikel Tidak Ditemukan</h3>
+                <p class="small text-muted mb-0">Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const [featured, ...others] = filtered;
+
+        featuredWrapper.innerHTML = `
+          <article class="blog-featured-card">
+            <div class="row g-0 align-items-stretch">
+              <div class="col-lg-6">
+                <div class="blog-featured-media">
+                  <span class="blog-cat-tag">${featured.category || 'Sorotan'}</span>
+                  <img src="${resolveAsset(featured.image)}" alt="${featured.title}">
+                </div>
+              </div>
+              <div class="col-lg-6 d-flex align-items-center">
+                <div class="p-4 p-md-5">
+                  <div class="d-flex align-items-center gap-2 text-muted small mb-2">
+                    <span class="badge rounded-pill bg-warning text-dark">Sorotan Utama</span>
+                    <span><i class="bi bi-calendar3 me-1"></i>${featured.date || ''}</span>
+                  </div>
+                  <h2 class="h3 fw-bold mb-3">${featured.title}</h2>
+                  <p class="text-muted mb-4">${featured.excerpt || ''}</p>
+                  <button type="button" class="btn btn-ibik-dark rounded-pill" data-read-id="${featured.id}">
+                    Baca Selengkapnya <i class="bi bi-arrow-right ms-2"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+
+        gridContainer.innerHTML = others.map(item => `
+          <div class="col-md-6 col-lg-4">
+            <article class="blog-article-card">
+              <div class="blog-article-thumb">
+                <span class="blog-cat-tag">${item.category || 'Berita'}</span>
+                <img src="${resolveAsset(item.image)}" alt="${item.title}" loading="lazy">
+              </div>
+              <div class="p-4 pt-3 d-flex flex-column flex-grow-1">
+                <div class="small text-muted mb-2"><i class="bi bi-calendar3 me-1 text-warning"></i>${item.date || ''}</div>
+                <h3 class="h5 fw-bold mb-2">${item.title}</h3>
+                <p class="small text-muted mb-4 flex-grow-1">${item.excerpt || ''}</p>
+                <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                  <button type="button" class="btn btn-link text-dark fw-bold text-decoration-none p-0 small" data-read-id="${item.id}">
+                    Baca Artikel <i class="bi bi-arrow-right ms-1 text-warning"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('[data-read-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = rawArticles.find(a => String(a.id) === String(btn.getAttribute('data-read-id')));
+            if (target) openArticleModal(target);
+          });
+        });
+      }
+
+      document.querySelectorAll('#berita-filter-group .blog-pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#berita-filter-group .blog-pill-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCategory = btn.getAttribute('data-cat');
+          renderArticles();
+        });
+      });
+
+      document.getElementById('berita-search').addEventListener('input', (e) => {
+        searchKeyword = e.target.value;
+        renderArticles();
+      });
+
+      window.addEventListener('storage', renderArticles);
+      renderArticles();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kegiatan Ormawa & UKM | IBIK 1957</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header id="header-placeholder"></header>
+
+  <main>
+    <section class="ormawa-hero-modern">
+      <div class="hero-grid-pattern"></div>
+      <div class="container position-relative">
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb mb-0 small">
+            <li class="breadcrumb-item"><a href="../../index.html" class="text-white-50 text-decoration-none">Beranda</a></li>
+            <li class="breadcrumb-item active text-warning" aria-current="page">Kegiatan Ormawa</li>
+          </ol>
+        </nav>
+        <div class="row align-items-end g-4">
+          <div class="col-lg-8">
+            <span class="section-eyebrow-dark mb-3"><i class="bi bi-people-fill"></i> Organisasi Mahasiswa IBIK 1957</span>
+            <h1 class="display-5 fw-bold text-white mb-3">Update Kegiatan Himpunan & UKM</h1>
+            <p class="lead text-white-50 mb-0 readable-text">
+              Dokumentasi program kerja, kompetisi, pelatihan, dan kolaborasi mahasiswa dari seluruh Himpunan Mahasiswa Jurusan maupun Unit Kegiatan Mahasiswa.
+            </p>
+          </div>
+          <div class="col-lg-4">
+            <div class="input-group rounded-pill overflow-hidden bg-white p-1 shadow-sm">
+              <span class="input-group-text bg-transparent border-0 ps-3 text-muted">
+                <i class="bi bi-search"></i>
+              </span>
+              <input type="text" id="ormawa-search" class="form-control border-0 shadow-none" placeholder="Cari kegiatan ormawa...">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="blog-hero-fade-bottom"></div>
+    </section>
+
+    <section class="blog-flow-surface pb-5">
+      <div class="container">
+        <div class="ormawa-filter-bar d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <div class="d-flex flex-wrap gap-1" id="ormawa-type-tabs">
+            <button type="button" class="ormawa-cat-btn active" data-type="all">Semua Kegiatan</button>
+            <button type="button" class="ormawa-cat-btn" data-type="Himpunan">Himpunan</button>
+            <button type="button" class="ormawa-cat-btn" data-type="UKM">UKM</button>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <label for="org-select" class="small text-muted fw-semibold mb-0">Penyelenggara:</label>
+            <select id="org-select" class="form-select form-select-sm rounded-pill px-3 border" style="min-width: 210px; min-height: 38px;">
+              <option value="all">Semua Himpunan & UKM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <p class="small text-muted mb-0" id="ormawa-result-info">Menampilkan semua kegiatan</p>
+        </div>
+
+        <div class="row g-4" id="ormawa-activities-grid"></div>
+      </div>
+    </section>
+
+    <section class="blog-cta-blend">
+      <div class="container">
+        <div class="cta-startup-banner">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <span class="section-eyebrow-dark mb-3">Kehidupan Kampus</span>
+              <h2 class="h3 fw-bold text-white mb-2">Ingin Tahu Info Pendaftaran Mahasiswa Baru?</h2>
+              <p class="text-white-50 mb-0">Bergabunglah bersama ekosistem akademik dan organisasi mahasiswa aktif di Institut Bisnis dan Informatika Kosgoro 1957.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                <a href="https://pmb.ibi-k57.ac.id/" target="_blank" rel="noopener" id="ormawa-pmb-btn" class="btn btn-ibik-primary rounded-pill">Daftar Sekarang</a>
+                <a href="berita.html" class="btn btn-outline-light rounded-pill">Berita Kampus</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal fade" id="ormawaActivityModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+        <div class="position-relative" style="height: 260px;">
+          <img id="modal-act-img" src="" alt="" class="w-100 h-100" style="object-fit: cover;">
+          <button type="button" class="btn btn-light rounded-circle position-absolute top-0 end-0 m-3 shadow-sm" data-bs-dismiss="modal" aria-label="Tutup" style="width: 38px; height: 38px;">
+            <i class="bi bi-x-lg"></i>
+          </button>
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, #FFFFFF 100%); pointer-events: none;"></div>
+        </div>
+        <div class="modal-body px-4 px-md-5 pb-5 pt-0">
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <span class="badge rounded-pill bg-dark text-warning" id="modal-act-org">Organisasi</span>
+            <span class="badge rounded-pill bg-light text-dark border" id="modal-act-type">Kategori</span>
+            <span class="small text-muted" id="modal-act-date">Tanggal</span>
+          </div>
+          <h2 class="h4 fw-bold mb-3" id="modal-act-title">Judul Kegiatan</h2>
+          <div class="text-body lh-lg mb-4" id="modal-act-content"></div>
+          <a id="modal-act-fullpage" href="#" class="btn btn-ibik-outline btn-sm">Buka Halaman Penuh <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="footer-placeholder"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      renderNavbar('insight');
+      renderFooter();
+
+      const cfg = getLiveConfig();
+      document.getElementById('ormawa-pmb-btn').href = cfg.URLS.PMB;
+
+      let selectedType = 'all';
+      let selectedOrg = 'all';
+      let searchKeyword = '';
+
+      const orgSelect = document.getElementById('org-select');
+      const gridContainer = document.getElementById('ormawa-activities-grid');
+      const resultInfo = document.getElementById('ormawa-result-info');
+      const activityModal = new bootstrap.Modal(document.getElementById('ormawaActivityModal'));
+
+      function populateOrgDropdown() {
+        const organizations = getSiteData().ormawaList || [];
+        const filteredOrgs = selectedType === 'all'
+          ? organizations
+          : organizations.filter(o => o.type === selectedType);
+
+        const currentVal = orgSelect.value;
+        orgSelect.innerHTML = `<option value="all">Semua ${selectedType === 'all' ? 'Himpunan & UKM' : selectedType}</option>` +
+          filteredOrgs.map(o => `<option value="${o.name}">${o.name}</option>`).join('');
+
+        if (filteredOrgs.some(o => o.name === currentVal)) {
+          orgSelect.value = currentVal;
+        } else {
+          orgSelect.value = 'all';
+          selectedOrg = 'all';
+        }
+      }
+
+      function openDetail(act) {
+        document.getElementById('modal-act-img').src = resolveAsset(act.image);
+        document.getElementById('modal-act-img').alt = act.title;
+        document.getElementById('modal-act-org').textContent = act.orgName;
+        document.getElementById('modal-act-type').textContent = act.orgType;
+        document.getElementById('modal-act-date').textContent = act.date || '';
+        document.getElementById('modal-act-title').textContent = act.title;
+        document.getElementById('modal-act-content').innerHTML = `<p>${act.content || act.excerpt}</p>`;
+        document.getElementById('modal-act-fullpage').href = `detail.html?type=ormawa&id=${encodeURIComponent(act.id)}`;
+        activityModal.show();
+      }
+
+      function renderActivities() {
+        const activities = getSiteData().ormawaActivities || [];
+        const q = searchKeyword.trim().toLowerCase();
+        const filtered = activities.filter(item => {
+          const matchType = selectedType === 'all' || item.orgType === selectedType;
+          const matchOrg = selectedOrg === 'all' || item.orgName === selectedOrg;
+          const matchQuery = !q ||
+            item.title.toLowerCase().includes(q) ||
+            item.orgName.toLowerCase().includes(q) ||
+            (item.excerpt || '').toLowerCase().includes(q);
+          return matchType && matchOrg && matchQuery;
+        });
+
+        resultInfo.textContent = `Menampilkan ${filtered.length} kegiatan`;
+
+        if (!filtered.length) {
+          gridContainer.innerHTML = `
+            <div class="col-12">
+              <div class="bg-white border rounded-4 p-5 text-center">
+                <h3 class="h6 fw-bold mb-1">Belum Ada Kegiatan Ditemukan</h3>
+                <p class="small text-muted mb-0">Coba pilih penyelenggara lain atau ubah kata kunci pencarian.</p>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        gridContainer.innerHTML = filtered.map(item => `
+          <div class="col-md-6 col-lg-4">
+            <article class="ormawa-activity-card">
+              <div class="ormawa-activity-cover">
+                <span class="ormawa-org-pill">${item.orgName}</span>
+                <span class="ormawa-type-tag">${item.orgType}</span>
+                <img src="${resolveAsset(item.image)}" alt="${item.title}" loading="lazy">
+              </div>
+              <div class="ormawa-activity-body">
+                <div class="small text-muted mb-1">${item.date || ''}</div>
+                <h2 class="ormawa-activity-title">${item.title}</h2>
+                <p class="ormawa-activity-excerpt">${item.excerpt || ''}</p>
+                <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                  <button type="button" class="btn btn-link text-dark fw-bold text-decoration-none p-0 small" data-act-id="${item.id}">
+                    Lihat Detail Kegiatan &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('[data-act-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const found = activities.find(a => String(a.id) === String(btn.getAttribute('data-act-id')));
+            if (found) openDetail(found);
+          });
+        });
+      }
+
+      document.querySelectorAll('#ormawa-type-tabs .ormawa-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#ormawa-type-tabs .ormawa-cat-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedType = btn.getAttribute('data-type');
+          populateOrgDropdown();
+          renderActivities();
+        });
+      });
+
+      orgSelect.addEventListener('change', (e) => {
+        selectedOrg = e.target.value;
+        renderActivities();
+      });
+
+      document.getElementById('ormawa-search').addEventListener('input', (e) => {
+        searchKeyword = e.target.value;
+        renderActivities();
+      });
+
+      window.addEventListener('storage', () => { populateOrgDropdown(); renderActivities(); });
+      populateOrgDropdown();
+      renderActivities();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedoman & Dokumen Resmi - IBIK 1957</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header id="header-placeholder"></header>
+
+  <main>
+    <section class="page-header-modern">
+      <div class="hero-grid-pattern"></div>
+      <div class="container position-relative">
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb mb-0 small">
+            <li class="breadcrumb-item"><a href="../../index.html" class="text-white-50 text-decoration-none">Beranda</a></li>
+            <li class="breadcrumb-item active text-warning" aria-current="page">Pedoman & Dokumen</li>
+          </ol>
+        </nav>
+        <div class="row align-items-end g-4">
+          <div class="col-lg-8">
+            <span class="section-eyebrow-dark mb-3"><i class="bi bi-file-earmark-text"></i> Tata Kelola & Regulasi</span>
+            <h1 class="hero-title-fluid text-white mb-3">Pusat Pedoman & Dokumen Resmi</h1>
+            <p class="readable-text text-light-secondary mb-0">
+              Akses panduan akademik, pedoman tugas akhir, peraturan kemahasiswaan, serta kode etik sivitas akademika IBIK 1957.
+            </p>
+          </div>
+          <div class="col-lg-4">
+            <div class="input-group rounded-pill overflow-hidden bg-white p-1 shadow">
+              <span class="input-group-text bg-transparent border-0 ps-3 text-muted"><i class="bi bi-search"></i></span>
+              <input type="text" id="pedoman-search" class="form-control border-0 shadow-none" placeholder="Cari dokumen pedoman...">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-compact">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <div class="blog-filter-bar d-inline-flex flex-wrap gap-1" id="pedoman-filter-group">
+            <button type="button" class="blog-pill-btn active" data-cat="all">Semua Dokumen</button>
+            <button type="button" class="blog-pill-btn" data-cat="Akademik">Akademik</button>
+            <button type="button" class="blog-pill-btn" data-cat="Tugas Akhir">Tugas Akhir</button>
+            <button type="button" class="blog-pill-btn" data-cat="Kemahasiswaan">Kemahasiswaan</button>
+            <button type="button" class="blog-pill-btn" data-cat="Penelitian">Penelitian</button>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="../kode-etik/mahasiswa.html" class="btn btn-ibik-outline btn-sm">Kode Etik Mahasiswa</a>
+            <a href="../kode-etik/dosen.html" class="btn btn-ibik-outline btn-sm">Kode Etik Dosen</a>
+            <a href="../kode-etik/karyawan.html" class="btn btn-ibik-outline btn-sm">Kode Etik Karyawan</a>
+          </div>
+        </div>
+
+        <div class="row g-4" id="pedoman-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-placeholder"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      renderNavbar('pedoman');
+      renderFooter();
+
+      const docs = getSiteData().pedoman || [];
+      let selectedCat = 'all';
+      let keyword = '';
+
+      function renderDocs() {
+        const q = keyword.trim().toLowerCase();
+        const filtered = docs.filter(d => {
+          const matchCat = selectedCat === 'all' || (d.category || '').toLowerCase() === selectedCat.toLowerCase();
+          const matchQ = !q || d.title.toLowerCase().includes(q) || (d.desc || '').toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        const container = document.getElementById('pedoman-container');
+        if (!filtered.length) {
+          container.innerHTML = `<div class="col-12"><div class="bento-card text-center py-5 text-muted">Dokumen pedoman tidak ditemukan.</div></div>`;
+          return;
+        }
+
+        container.innerHTML = filtered.map(doc => `
+          <div class="col-md-6">
+            <article class="bento-card d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="badge rounded-pill bg-warning text-dark fw-bold px-3 py-2">${(doc.category || 'Umum').toUpperCase()}</span>
+                  <span class="small text-muted fw-semibold"><i class="bi bi-calendar3 me-1"></i>Tahun ${doc.year || '2026'}</span>
+                </div>
+                <h2 class="h5 fw-bold mb-2">${doc.title}</h2>
+                <p class="small text-muted mb-4">${doc.desc || ''}</p>
+              </div>
+              <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                <span class="small text-muted"><i class="bi bi-file-earmark-pdf-fill text-danger me-1"></i>Dokumen Resmi PDF</span>
+                ${doc.file && doc.file !== '#'
+                  ? `<a href="${doc.file}" target="_blank" rel="noopener" class="btn btn-ibik-dark btn-sm"><i class="bi bi-download me-1"></i>Unduh PDF</a>`
+                  : `<a href="../kontak/index.html" class="btn btn-ibik-outline btn-sm"><i class="bi bi-envelope me-1"></i>Minta Salinan BAAK</a>`}
+              </div>
+            </article>
+          </div>
+        `).join('');
+      }
+
+      document.querySelectorAll('#pedoman-filter-group .blog-pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#pedoman-filter-group .blog-pill-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedCat = btn.dataset.cat;
+          renderDocs();
+        });
+      });
+
+      document.getElementById('pedoman-search').addEventListener('input', (e) => {
+        keyword = e.target.value;
+        renderDocs();
+      });
+
+      renderDocs();
+    });
+  </script>
+</body>
+</html>

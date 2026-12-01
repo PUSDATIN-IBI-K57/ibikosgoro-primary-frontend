@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak & Lokasi Kampus - IBIK 1957</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header id="header-placeholder"></header>
+
+  <main>
+    <section class="page-header-modern">
+      <div class="hero-grid-pattern"></div>
+      <div class="container position-relative">
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb mb-0 small">
+            <li class="breadcrumb-item"><a href="../../index.html" class="text-white-50 text-decoration-none">Beranda</a></li>
+            <li class="breadcrumb-item active text-warning" aria-current="page">Kontak & Lokasi</li>
+          </ol>
+        </nav>
+        <span class="section-eyebrow-dark mb-3"><i class="bi bi-chat-square-dots"></i> Admisi & Layanan Informasi</span>
+        <h1 class="hero-title-fluid text-white mb-3">Kontak & Lokasi Kampus</h1>
+        <p class="readable-text text-light-secondary mb-0">
+          Hubungi tim admisi dan layanan informasi Institut Bisnis dan Informatika Kosgoro 1957 untuk konsultasi program studi, beasiswa, dan jadwal perkuliahan.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-compact">
+      <div class="container">
+        <div class="row g-4 mb-5">
+          <div class="col-md-6 col-lg-3">
+            <div class="bento-card">
+              <div class="bento-icon-amber mb-3"><i class="bi bi-geo-alt-fill"></i></div>
+              <h2 class="h6 fw-bold mb-1">Alamat Kampus</h2>
+              <p class="small text-muted mb-0" id="kontak-address"></p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="bento-card">
+              <div class="bento-icon-amber mb-3"><i class="bi bi-telephone-fill"></i></div>
+              <h2 class="h6 fw-bold mb-1">Telepon Kampus</h2>
+              <p class="small text-muted mb-0" id="kontak-phone"></p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="bento-card">
+              <div class="bento-icon-amber mb-3"><i class="bi bi-envelope-fill"></i></div>
+              <h2 class="h6 fw-bold mb-1">Email Resmi</h2>
+              <p class="small text-muted mb-0" id="kontak-email"></p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="bento-card">
+              <div class="bento-icon-amber mb-3"><i class="bi bi-clock-fill"></i></div>
+              <h2 class="h6 fw-bold mb-1">Jam Operasional</h2>
+              <p class="small text-muted mb-0" id="kontak-hours"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-5">
+            <div class="bento-card">
+              <span class="section-eyebrow mb-3"><i class="bi bi-send text-warning"></i> Konsultasi Cepat</span>
+              <h2 class="h4 fw-bold mb-2">Kirim Pertanyaan ke Admisi</h2>
+              <p class="small text-muted mb-4">Isi formulir singkat berikut untuk terhubung langsung dengan tim informasi kampus melalui Email atau WhatsApp.</p>
+              <form id="konsultasi-form">
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">Nama Lengkap</label>
+                  <input type="text" id="k-nama" class="form-control" placeholder="Masukkan nama Anda" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">Minat Program Studi</label>
+                  <select id="k-prodi" class="form-select"></select>
+                </div>
+                <div class="mb-4">
+                  <label class="form-label small fw-bold">Pertanyaan / Keperluan</label>
+                  <textarea id="k-pesan" class="form-control" rows="3" placeholder="Tanyakan jadwal kelas karyawan, biaya kuliah, atau jalur beasiswa..." required></textarea>
+                </div>
+                <div class="d-grid gap-2">
+                  <button type="submit" class="btn btn-ibik-primary">
+                    <i class="bi bi-whatsapp me-1"></i>Kirim via WhatsApp Admisi
+                  </button>
+                  <button type="button" id="btn-kirim-email" class="btn btn-ibik-outline">
+                    <i class="bi bi-envelope me-1"></i>Kirim via Email Resmi
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="bento-card d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 fw-bold mb-0">Peta Lokasi Kampus IBIK 1957</h2>
+                <span class="badge rounded-pill bg-light text-dark border">Lenteng Agung, Jakarta Selatan</span>
+              </div>
+              <div class="ratio ratio-16x9 rounded-4 overflow-hidden border flex-grow-1" style="min-height: 320px;">
+                <iframe id="kontak-maps" src="" allowfullscreen="" loading="lazy" title="Peta Lokasi IBIK 1957"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-placeholder"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      renderNavbar('kontak');
+      renderFooter();
+
+      const data = getSiteData();
+      const cfg = getLiveConfig();
+      const k = data.kontak || cfg.CONTACT;
+
+      document.getElementById('kontak-address').textContent = k.address || cfg.CONTACT.ADDRESS;
+      document.getElementById('kontak-phone').textContent = k.phone || cfg.CONTACT.PHONE;
+      document.getElementById('kontak-email').textContent = k.email || cfg.CONTACT.EMAIL;
+      document.getElementById('kontak-hours').textContent = k.hours || cfg.CONTACT.HOURS;
+      document.getElementById('kontak-maps').src = k.mapsEmbed || cfg.CONTACT.MAPS_EMBED;
+
+      const prodiSelect = document.getElementById('k-prodi');
+      const options = [];
+      (data.fakultas || []).forEach(f => {
+        (f.prodi || []).forEach(p => options.push(`${p.name} (${f.shortName})`));
+      });
+      prodiSelect.innerHTML = options.map(o => `<option value="${o}">${o}</option>`).join('') + '<option value="Informasi Umum">Informasi Umum / Beasiswa</option>';
+
+      function buildMessage() {
+        const nama = document.getElementById('k-nama').value.trim() || 'Calon Mahasiswa';
+        const prodi = prodiSelect.value;
+        const pesan = document.getElementById('k-pesan').value.trim();
+        return `Halo Admisi IBIK 1957,\n\nNama: ${nama}\nMinat Prodi: ${prodi}\nPertanyaan: ${pesan}`;
+      }
+
+      document.getElementById('konsultasi-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const wa = (k.whatsapp || '6281288881957').replace(/[^0-9]/g, '');
+        window.open(`https://wa.me/${wa}?text=${encodeURIComponent(buildMessage())}`, '_blank', 'noopener');
+      });
+
+      document.getElementById('btn-kirim-email').addEventListener('click', function() {
+        const email = k.email || 'info@ibi-k57.ac.id';
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent('Konsultasi Informasi Kampus IBIK 1957')}&body=${encodeURIComponent(buildMessage())}`;
+      });
+    });
+  </script>
+</body>
+</html>

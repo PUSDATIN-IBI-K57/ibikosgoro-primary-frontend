@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Login Admin - IBIK 1957 Web Studio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    body {
+      background-color: var(--color-navy);
+      background-image:
+        radial-gradient(circle at 82% 22%, rgba(255, 140, 36, 0.22), transparent 42%),
+        radial-gradient(circle at 18% 82%, rgba(255, 215, 65, 0.12), transparent 45%),
+        linear-gradient(180deg, #0B1120 0%, #162238 100%);
+    }
+    .admin-login-card {
+      background: rgba(255, 255, 255, 0.98);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+  </style>
+</head>
+<body class="d-flex align-items-center justify-content-center min-vh-100 p-3">
+  <div class="hero-grid-pattern"></div>
+  <div class="container position-relative">
+    <div class="row justify-content-center">
+      <div class="col-sm-10 col-md-7 col-lg-5 col-xl-4">
+        <div class="admin-login-card p-4 p-md-5">
+          <div class="text-center mb-4">
+            <div class="d-inline-flex align-items-center justify-content-center bg-light p-2 rounded-4 border mb-3">
+              <img src="../../assets/images/logo.jpg" alt="Logo IBIK 1957" width="56" height="56" class="rounded-3 object-fit-cover">
+            </div>
+            <div class="mb-2">
+              <span class="badge rounded-pill bg-dark text-warning px-3 py-1">No-Code CMS Portal</span>
+            </div>
+            <h1 class="h4 fw-bold mb-1">IBIK 1957 Web Studio</h1>
+            <p class="small text-muted mb-0">Masuk untuk mengelola seluruh konten website secara visual tanpa coding</p>
+          </div>
+
+          <div id="login-alert" class="alert alert-danger d-none small rounded-3 py-2"></div>
+
+          <form id="login-form">
+            <div class="mb-3">
+              <label for="email" class="form-label small fw-bold">Email Administrator</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light"><i class="bi bi-envelope text-muted"></i></span>
+                <input type="email" id="email" class="form-control" placeholder="admin@ibik.ac.id" required autocomplete="username">
+              </div>
+            </div>
+            <div class="mb-4">
+              <label for="password" class="form-label small fw-bold">Kata Sandi</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light"><i class="bi bi-lock text-muted"></i></span>
+                <input type="password" id="password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+                <button class="btn btn-outline-secondary" type="button" id="toggle-pw" aria-label="Tampilkan sandi">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-ibik-primary w-100">
+              Masuk ke Dashboard <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </form>
+
+          <div class="text-center mt-4 pt-3 border-top">
+            <a href="../../index.html" class="small text-decoration-none text-muted fw-semibold">
+              <i class="bi bi-arrow-left me-1"></i>Kembali ke Website Utama
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const existingSession = JSON.parse(localStorage.getItem('ibik_admin_session') || 'null');
+    if (existingSession && existingSession.loggedIn) {
+      window.location.replace('dashboard.html');
+    }
+
+    document.getElementById('toggle-pw').addEventListener('click', function () {
+      const pwInput = document.getElementById('password');
+      const isPassword = pwInput.type === 'password';
+      pwInput.type = isPassword ? 'text' : 'password';
+      this.innerHTML = isPassword ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+    });
+
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const password = document.getElementById('password').value.trim();
+      const alertBox = document.getElementById('login-alert');
+
+      const creds = JSON.parse(localStorage.getItem('ibik_admin_creds') || 'null') || {
+        email: 'admin@ibik.ac.id',
+        password: 'admin123'
+      };
+
+      if (email === creds.email.toLowerCase() && password === creds.password) {
+        localStorage.setItem('ibik_admin_session', JSON.stringify({
+          loggedIn: true,
+          email: creds.email,
+          name: 'Administrator IBIK 1957',
+          loginAt: new Date().toISOString()
+        }));
+        window.location.href = 'dashboard.html';
+      } else {
+        alertBox.textContent = 'Email atau kata sandi administrator tidak sesuai.';
+        alertBox.classList.remove('d-none');
+      }
+    });
+  </script>
+</body>
+</html>

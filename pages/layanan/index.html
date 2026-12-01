@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Layanan Digital - IBIK 1957</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header id="header-placeholder"></header>
+
+  <main>
+    <section class="page-header-modern">
+      <div class="hero-grid-pattern"></div>
+      <div class="container position-relative">
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb mb-0 small">
+            <li class="breadcrumb-item"><a href="../../index.html" class="text-white-50 text-decoration-none">Beranda</a></li>
+            <li class="breadcrumb-item active text-warning" aria-current="page">Layanan Digital</li>
+          </ol>
+        </nav>
+        <span class="section-eyebrow-dark mb-3"><i class="bi bi-cloud-check"></i> Ekosistem Kampus Digital</span>
+        <h1 class="hero-title-fluid text-white mb-3">Portal Layanan Digital Terpadu</h1>
+        <p class="readable-text text-light-secondary mb-0">
+          Satu pintu akses menuju sistem informasi penerimaan mahasiswa baru, laboratorium praktikum, perpustakaan digital, dan layanan akademik IBIK 1957.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-compact">
+      <div class="container">
+        <div class="row g-4" id="layanan-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer-placeholder"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      renderNavbar('layanan');
+      renderFooter();
+
+      const layananList = getSiteData().layanan || [];
+      document.getElementById('layanan-grid').innerHTML = layananList.map((item, idx) => `
+        <div class="col-md-6">
+          <article class="bento-card d-flex flex-column justify-content-between ${idx === 0 ? 'bento-featured-dark' : ''}">
+            <div>
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="bento-icon mb-0"><i class="bi ${item.icon || 'bi-globe2'}"></i></div>
+                <span class="badge rounded-pill ${idx === 0 ? 'bg-warning text-dark' : 'bg-light text-dark border'}">${item.badge || 'Layanan Online'}</span>
+              </div>
+              <h2 class="h4 fw-bold mb-2">${item.title}</h2>
+              <p class="small text-muted mb-4">${item.desc}</p>
+            </div>
+            <div class="pt-3 border-top border-secondary border-opacity-25">
+              <a href="${item.url}" target="_blank" rel="noopener" class="btn ${idx === 0 ? 'btn-ibik-primary' : 'btn-ibik-dark'} btn-sm">
+                Buka Portal Layanan <i class="bi bi-box-arrow-up-right ms-1"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>
