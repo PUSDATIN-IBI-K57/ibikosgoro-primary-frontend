@@ -1,0 +1,12 @@
+# Materi acuan lokal (skripsi/logo sumber) — tidak dipublikasikan
+itsm lab/
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+
+# Log & cache lokal
+*.log
+__pycache__/

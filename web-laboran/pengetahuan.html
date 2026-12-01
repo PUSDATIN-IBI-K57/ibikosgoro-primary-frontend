@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Basis Pengetahuan — SIM Helpdesk Pusdatin IBI Kosgoro 1957</title>
+  <meta name="description" content="Panduan mandiri kendala IT kampus IBI Kosgoro 1957: Wi-Fi, komputer, SIAKAD, akun SSO, printer, proyektor, aplikasi, dan layanan ruang.">
+  <meta name="theme-color" content="#36454F">
+  <link rel="icon" type="image/png" href="assets/img/logo-ibi.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="kb">
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <header id="site-header"></header>
+
+  <main class="page" id="main">
+    <div class="container">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Beranda</a></li>
+        <li aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></li>
+        <li>Basis pengetahuan</li>
+      </ol>
+
+      <section id="kb-browser">
+        <div class="page-head">
+          <p class="eyebrow">Panduan mandiri · SIM Helpdesk Pusdatin</p>
+          <h1>Basis pengetahuan kampus</h1>
+          <p class="lead">
+            Solusi yang disusun dan diverifikasi tim Pusdatin. Coba langkah di sini sebelum
+            membuat tiket — banyak kendala selesai dalam hitungan menit.
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <div class="search" style="flex:1 1 320px">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input class="input" id="kb-search" type="search" placeholder="Cari panduan: Wi-Fi, SIAKAD, printer, login…" autocomplete="off" aria-label="Cari panduan">
+          </div>
+          <span class="text-muted" id="kb-count" style="font-size:.85rem"></span>
+        </div>
+
+        <div class="tabs" id="kb-filters" role="group" aria-label="Filter kategori panduan" style="margin-bottom:26px"></div>
+
+        <div class="kb-grid" id="kb-grid"></div>
+        <div class="empty-state hide" id="kb-empty">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <h3>Tidak ada panduan yang cocok</h3>
+          <p>Coba kata kunci lain, atau langsung laporkan kendala Anda ke tim Pusdatin.</p>
+          <a class="btn btn--primary btn--sm" href="tiket.html">Buat tiket</a>
+        </div>
+      </section>
+
+      <section id="kb-article" class="hide" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/kb.js"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buat Tiket — SIM Helpdesk Pusdatin IBI Kosgoro 1957</title>
+  <meta name="description" content="Laporkan kendala IT di lingkungan IBI Kosgoro 1957: perangkat, jaringan, SIAKAD, akun SSO, printer, proyektor, dan layanan ruang.">
+  <meta name="theme-color" content="#36454F">
+  <link rel="icon" type="image/png" href="assets/img/logo-ibi.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="ticket">
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <header id="site-header"></header>
+
+  <main class="page" id="main">
+    <div class="container">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Beranda</a></li>
+        <li aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></li>
+        <li>Buat tiket</li>
+      </ol>
+
+      <div class="page-head">
+        <p class="eyebrow">Formulir laporan · SIM Helpdesk Pusdatin</p>
+        <h1>Buat tiket helpdesk</h1>
+        <p class="lead">
+          Laporkan kendala IT dari ruangan, laboratorium, kelas, perpustakaan, atau unit
+          kerja mana pun di kampus. Semakin jelas informasinya, semakin cepat tim Pusdatin
+          menanganinya.
+        </p>
+      </div>
+
+      <div id="quota-banner" class="quota-banner" aria-live="polite"></div>
+
+      <div id="form-area" class="form-layout">
+        <form class="form-card" id="ticket-form" novalidate autocomplete="on">
+          <fieldset class="fieldset" id="fieldset-requester">
+            <legend class="fieldset__legend">Identitas pelapor</legend>
+            <div class="field-grid">
+              <div class="field" data-field="name">
+                <label for="name">Nama lengkap <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="name" name="name" type="text" autocomplete="name" placeholder="Nama sesuai data akademik / kepegawaian" required>
+                <p class="field__error" id="err-name"></p>
+              </div>
+              <div class="field" data-field="ident">
+                <label for="ident">NIM / NIP <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="ident" name="ident" type="text" inputmode="numeric" placeholder="Contoh: 20231012" required>
+                <p class="field__error" id="err-ident"></p>
+              </div>
+              <div class="field" data-field="role">
+                <label for="role">Peran <span class="req" aria-hidden="true">*</span></label>
+                <select class="select" id="role" name="role" required>
+                  <option value="">Pilih peran</option>
+                  <option value="Mahasiswa">Mahasiswa</option>
+                  <option value="Dosen">Dosen</option>
+                  <option value="Staf">Staf</option>
+                  <option value="Unit Kerja / Biro">Unit Kerja / Biro</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+                <p class="field__error" id="err-role"></p>
+              </div>
+              <div class="field" data-field="email">
+                <label for="email">Email kampus <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="nama@ibi-k57.ac.id" required>
+                <p class="field__error" id="err-email"></p>
+              </div>
+              <div class="field field--full" data-field="phone">
+                <label for="phone">Nomor WhatsApp <span class="text-muted" style="font-weight:600">(opsional)</span></label>
+                <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="08xx-xxxx-xxxx">
+                <p class="field__hint">Dipakai hanya bila petugas Pusdatin perlu mengonfirmasi kendala secara langsung.</p>
+                <p class="field__error" id="err-phone"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset" id="fieldset-detail">
+            <legend class="fieldset__legend">Detail kendala</legend>
+            <div class="field-grid">
+              <div class="field field--full" data-field="title">
+                <label for="title">Judul singkat <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="title" name="title" type="text" maxlength="90" placeholder="Contoh: Proyektor Ruang 304 tidak mendeteksi sinyal HDMI" required>
+                <p class="field__error" id="err-title"></p>
+              </div>
+
+              <div class="field field--full" data-field="category">
+                <span class="label" id="category-label">Kategori kendala <span class="req" aria-hidden="true">*</span></span>
+                <div class="chip-group" role="radiogroup" aria-labelledby="category-label" id="category-chips"></div>
+                <p class="field__error" id="err-category"></p>
+              </div>
+
+              <div class="field" data-field="location">
+                <label for="location">Lokasi / Ruangan <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="location" name="location" type="text" maxlength="100" placeholder="Contoh: Lab Komputer 2, Ruang 304, Biro Akademik" required>
+                <p class="field__hint">Tulis nama ruangan, laboratorium, lantai, atau unit kerja di kampus.</p>
+                <p class="field__error" id="err-location"></p>
+              </div>
+              <div class="field" data-field="device">
+                <label for="device">Nama perangkat <span class="text-muted" style="font-weight:600">(opsional)</span></label>
+                <input class="input" id="device" name="device" type="text" maxlength="100" placeholder="Contoh: PC 14, Printer Epson L3210, Proyektor BenQ">
+                <p class="field__hint">Sebutkan nama, merek, atau kode perangkat yang bermasalah.</p>
+              </div>
+
+              <div class="field field--full" data-field="priority">
+                <span class="label" id="priority-label">Prioritas <span class="req" aria-hidden="true">*</span></span>
+                <div class="chip-group" role="radiogroup" aria-labelledby="priority-label">
+                  <label class="chip chip--priority">
+                    <input type="radio" name="priority" value="rendah">
+                    <span>Rendah</span>
+                  </label>
+                  <label class="chip chip--priority">
+                    <input type="radio" name="priority" value="sedang" checked>
+                    <span>Sedang</span>
+                  </label>
+                  <label class="chip chip--priority">
+                    <input type="radio" name="priority" value="tinggi">
+                    <span>Tinggi</span>
+                  </label>
+                </div>
+                <p class="field__hint">Pilih Tinggi bila kendala menghentikan perkuliahan, praktikum, atau layanan unit kerja.</p>
+              </div>
+
+              <div class="field field--full" data-field="description">
+                <label for="description">Deskripsi kendala <span class="req" aria-hidden="true">*</span></label>
+                <textarea class="textarea" id="description" name="description" maxlength="1200" placeholder="Jelaskan gejala yang muncul, kapan mulai terjadi, langkah yang sudah dicoba, dan pesan galat bila ada." required></textarea>
+                <p class="field__hint"><span id="desc-count">0</span>/1200 karakter · minimal 20 karakter.</p>
+                <p class="field__error" id="err-description"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-note">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Data pelapor hanya dipakai untuk menangani tiket ini. Prototipe ini menyimpan data di peramban Anda, bukan di server kampus.</span>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit" id="submit-btn">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+              Kirim tiket
+            </button>
+            <button class="btn btn--outline" type="reset" id="reset-form">Kosongkan</button>
+            <p class="text-muted" id="form-action-note">Kode tiket muncul setelah laporan terkirim.</p>
+          </div>
+        </form>
+
+        <aside class="aside-stack" aria-label="Informasi bantuan">
+          <div class="panel" id="aside-quota-panel">
+            <h3>Kuota tiket harian</h3>
+            <div id="aside-quota"></div>
+            <p class="text-muted mt-2 mb-0" style="font-size:.8rem">Jam operasional Pusdatin: Senin–Jumat 08.00–20.00, Sabtu 08.00–15.00.</p>
+          </div>
+
+          <div class="panel">
+            <h3>Panduan prioritas</h3>
+            <ul class="prio-list">
+              <li><span class="priority-label priority-label--tinggi"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>Tinggi</span> <strong>Darurat / massal</strong></li>
+              <li><span class="priority-label priority-label--sedang"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>Sedang</span> <strong>Gangguan unit</strong></li>
+              <li><span class="priority-label priority-label--rendah"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>Rendah</span> <strong>Permintaan rutin</strong></li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3>Sebelum mengirim</h3>
+            <ul class="checklist">
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Tulis lokasi ruangan atau unit kerja dengan jelas.</span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Cantumkan nama perangkat atau kode aset bila ada.</span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Sudah mencoba restart atau memeriksa kabel/koneksi.</span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Sertakan bunyi pesan galat persis bila muncul.</span></li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3>Mungkin sudah terjawab</h3>
+            <p class="text-muted" style="font-size:.87rem">Sebagian kendala umum punya solusi mandiri yang bisa dicoba lebih dulu.</p>
+            <a class="btn btn--outline btn--sm btn--block" href="pengetahuan.html">Buka basis pengetahuan</a>
+            <hr class="hr">
+            <ul class="footer-contact" style="color:var(--muted)">
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted-2)"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span><a href="mailto:info@ibi-k57.ac.id">info@ibi-k57.ac.id</a></span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted-2)"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span><a href="tel:+62217868776">(021) 7868776</a></span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted-2)"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg><span><a href="https://www.ibi-k57.ac.id/" target="_blank" rel="noopener">ibi-k57.ac.id</a></span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <section class="form-card success hide" id="success-panel" tabindex="-1" aria-live="polite">
+        <div class="success__icon">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h2>Tiket Anda terkirim</h2>
+        <p class="lead" style="margin-inline:auto">Simpan kode berikut. Gunakan kode ini untuk memantau progres, membalas petugas Pusdatin, dan mengunduh laporan tiket.</p>
+        <p class="quota-success-note hide" id="success-quota-note"></p>
+        <div class="code-box">
+          <span class="code-box__value" id="success-code">—</span>
+          <button class="btn btn--dark btn--sm" type="button" id="copy-code">
+            <span class="icon-swap" aria-hidden="true">
+              <span class="icon-swap__a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+              <span class="icon-swap__b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            </span>
+            <span id="copy-code-label">Salin kode</span>
+          </button>
+        </div>
+
+        <dl class="summary-box" id="success-summary"></dl>
+
+        <div class="btn-row" style="justify-content:center">
+          <a class="btn btn--primary" id="success-track" href="lacak.html">Lacak tiket ini</a>
+          <button class="btn btn--outline" type="button" id="success-dl-xlsx">Unduh Excel (.xlsx)</button>
+          <button class="btn btn--outline" type="button" id="success-dl-docx">Unduh Word (.docx)</button>
+          <button class="btn btn--outline" type="button" id="new-ticket">Buat tiket lain</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/report.js"></script>
+  <script src="assets/js/ticket.js"></script>
+</body>
+</html>

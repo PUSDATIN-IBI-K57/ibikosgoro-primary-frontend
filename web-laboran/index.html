@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIM Helpdesk Pusdatin — IBI Kosgoro 1957</title>
+  <meta name="description" content="Sistem Informasi Manajemen Helpdesk Pusdatin Institut Bisnis dan Informatika Kosgoro 1957. Layanan pelaporan kendala IT untuk seluruh ruangan, unit kerja, dosen, staf, dan mahasiswa.">
+  <meta name="theme-color" content="#1A242B">
+  <link rel="icon" type="image/png" href="assets/img/logo-ibi.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home" data-header="hero">
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="kicker eyebrow--light" data-reveal>SIM Helpdesk Pusdatin · IBI Kosgoro 1957</p>
+          <h1 data-reveal style="--i:1">Layanan IT <em>siap</em><br>untuk IBI Kosgoro 1957.</h1>
+          <p class="hero__lead" data-reveal style="--i:2">
+            Satu pintu untuk melaporkan kendala komputer, jaringan, SIAKAD, akun SSO,
+            printer, proyektor, dan fasilitas IT di lingkungan IBI Kosgoro 1957 — dari
+            laboratorium, ruang kelas, perpustakaan, hingga biro dan prodi.
+          </p>
+          <div class="hero__cta" data-reveal style="--i:3">
+            <a class="btn btn--primary" href="tiket.html" id="hero-create-btn">Laporkan kendala</a>
+            <a class="btn btn--ghost" href="lacak.html">Lacak tiket</a>
+          </div>
+          <ul class="hero__facts" data-reveal style="--i:4">
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
+              Tanpa registrasi
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Kuota maks. 15 tiket / hari
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Tim Pusdatin &amp; teknisi kampus
+            </li>
+          </ul>
+        </div>
+
+        <aside class="board" id="layanan" aria-label="Status layanan dan kuota Pusdatin" data-reveal style="--i:2">
+          <div class="board__head">
+            <span class="board__label">Status layanan &amp; kuota</span>
+            <span class="live" id="board-live-indicator"><i></i>Live</span>
+          </div>
+          <div class="board__quota" id="hero-quota"></div>
+          <ol class="board__rows" id="area-list"></ol>
+          <p class="board__foot">
+            Batas penerimaan harian maksimal 15 tiket per hari. Jika kuota penuh, sistem
+            otomatis menampilkan status Full tiket hingga hari berikutnya.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="facts-bar">
+        <div class="fact">
+          <span class="fact__icon" data-icon="ticket" data-size="18" aria-hidden="true"></span>
+          <div class="fact__body">
+            <span class="fact__label">Kuota tiket hari ini</span>
+            <span class="fact__value" id="fact-quota">0 / 15 tiket</span>
+          </div>
+        </div>
+        <div class="fact">
+          <span class="fact__icon" data-icon="mapPin" data-size="18" aria-hidden="true"></span>
+          <div class="fact__body">
+            <span class="fact__label">Cakupan area</span>
+            <span class="fact__value">Semua ruang &amp; unit IBI&#8209;K57</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="kategori">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="index-label">01 / Layanan</p>
+            <h2>Delapan kategori kendala, satu alur penanganan.</h2>
+          </div>
+          <p class="section-lead">
+            Laporan dari laboratorium, ruang kelas, biro, maupun prodi langsung diteruskan
+            ke petugas Pusdatin sesuai bidangnya. Pilih kategori terdekat untuk mempercepat
+            penugasan.
+          </p>
+        </div>
+        <div class="service-list" id="service-list" data-reveal-group></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="alur">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="index-label">02 / Alur</p>
+            <h2>Dari tiket masuk hingga tuntas terdokumentasi.</h2>
+          </div>
+          <p class="section-lead">
+            Tiga tahap jelas tanpa laporan yang tenggelam di grup percakapan. Setiap tiket
+            tercatat riwayatnya dan dapat diunduh sebagai laporan resmi.
+          </p>
+        </div>
+        <div class="process" data-reveal-group>
+          <article class="process__step">
+            <span class="process__num">Tahap 01</span>
+            <h3>Tiket masuk</h3>
+            <p>Isi identitas, lokasi ruangan, nama perangkat, prioritas, dan deskripsi kendala. Kode tiket terbit otomatis selama kuota harian tersedia.</p>
+            <span class="process__meta">Maks. 15 tiket / hari</span>
+          </article>
+          <article class="process__step">
+            <span class="process__num">Tahap 02</span>
+            <h3>Ditangani petugas</h3>
+            <p>Pusdatin menugaskan teknisi yang sesuai. Status otomatis berubah menjadi Diproses dan pembaruan dapat dipantau langsung di halaman Lacak Tiket.</p>
+            <span class="process__meta">Status transparan</span>
+          </article>
+          <article class="process__step">
+            <span class="process__num">Tahap 03</span>
+            <h3>Close ticket &amp; laporan</h3>
+            <p>Setelah kendala teratasi, petugas menutup tiket sebagai Close ticket. Pelapor maupun petugas dapat mengunduh laporan tiket dalam format Excel atau Word.</p>
+            <span class="process__meta">Arsip Excel &amp; Word</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="panduan">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="index-label">03 / Panduan</p>
+            <h2>Periksa dulu sebelum membuat tiket.</h2>
+          </div>
+          <p class="section-lead">
+            Panduan mandiri yang disusun tim Pusdatin. Banyak kendala umum di ruangan
+            maupun akun kampus dapat selesai tanpa menunggu antrean.
+          </p>
+        </div>
+        <div class="article-list" id="article-list" data-reveal-group></div>
+        <div class="mt-3">
+          <a class="btn btn--outline btn--sm" href="pengetahuan.html">Lihat semua panduan</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="faq">
+      <div class="container container--narrow">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="index-label">04 / Pertanyaan</p>
+            <h2>Yang sering ditanyakan.</h2>
+          </div>
+          <p class="section-lead">
+            Selebihnya dapat diajukan melalui formulir tiket — ditangani pada jam layanan Pusdatin.
+          </p>
+        </div>
+        <div class="faq" id="faq-list" data-reveal></div>
+      </div>
+    </section>
+
+    <section class="cta-band" data-reveal>
+      <div class="container cta-band__inner">
+        <div class="cta-band__text">
+          <p class="kicker">SIM Helpdesk Pusdatin</p>
+          <h2>Kendala IT menghambat aktivitas kampus? Laporkan segera.</h2>
+          <p class="cta-band__desc">Tim Pusdatin melayani unit kerja, ruang kelas, laboratorium, dosen, staf, dan mahasiswa IBI Kosgoro 1957 pada jam operasional.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="tiket.html">Laporkan kendala</a>
+          <a class="btn btn--ghost" href="lacak.html">Lacak tiket</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

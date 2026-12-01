@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Pusdatin — SIM Helpdesk Pusdatin IBI Kosgoro 1957</title>
+  <meta name="description" content="Dashboard operasional SIM Helpdesk Pusdatin IBI Kosgoro 1957 untuk petugas, teknisi, dan koordinator.">
+  <meta name="theme-color" content="#36454F">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="assets/img/logo-ibi.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="dashboard">
+
+  <section class="auth-wrap" id="auth-view">
+    <form class="auth-card" id="login-form" novalidate>
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="assets/img/logo-ibi.png" alt="Logo IBI Kosgoro 1957" width="34" height="32">
+        <span class="brand__text">
+          <span class="brand__title">SIM Helpdesk Pusdatin</span>
+          <span class="brand__sub">IBI Kosgoro 1957</span>
+        </span>
+      </a>
+      <h1>Masuk dashboard Pusdatin</h1>
+      <p>Akses antrean tiket IBI Kosgoro 1957, statistik masuk dan selesai, serta ekspor laporan tiket. Khusus petugas, teknisi, dan koordinator Pusdatin.</p>
+
+      <div class="field mt-3" data-field="username">
+        <label for="username">Nama pengguna</label>
+        <input class="input" id="username" name="username" type="text" autocomplete="username" placeholder="pusdatin" required>
+        <p class="field__error" id="err-username"></p>
+      </div>
+
+      <div class="field mt-2" data-field="password">
+        <label for="password">PIN akses</label>
+        <input class="input" id="password" name="password" type="password" inputmode="numeric" autocomplete="current-password" placeholder="4 digit" required>
+        <p class="field__error" id="err-password"></p>
+      </div>
+
+      <p class="field__error mt-1" id="login-error" style="display:none"></p>
+
+      <button class="btn btn--primary btn--block mt-3" type="submit">
+        Masuk dashboard
+      </button>
+
+      <div class="auth-hint">
+        Akun demo: <code>aslab</code> atau <code>pusdatin</code> · PIN <code>1957</code>. Autentikasi ini hanya untuk prototipe dan berjalan di peramban.
+      </div>
+      <p class="text-center mt-2" style="font-size:.82rem;margin-bottom:0"><a href="index.html">Kembali ke portal publik</a></p>
+    </form>
+  </section>
+
+  <div class="dash hide" id="dash-view">
+    <div class="dash-shell">
+      <aside class="dash-side">
+        <a class="brand" href="index.html">
+          <img class="brand__logo" src="assets/img/logo-ibi.png" alt="Logo IBI Kosgoro 1957" width="34" height="32">
+          <span class="brand__text">
+            <span class="brand__title">SIM Helpdesk</span>
+            <span class="brand__sub">Dasbor Pusdatin</span>
+          </span>
+        </a>
+
+        <p class="dash-label">Operasional</p>
+
+        <ul class="dash-nav">
+          <li><a href="#queue" class="is-active"><span data-icon="ticket" data-size="18"></span> Antrean tiket</a></li>
+          <li><a href="#stats"><span data-icon="chart" data-size="18"></span> Statistik</a></li>
+          <li><a href="#services"><span data-icon="activity" data-size="18"></span> Status layanan</a></li>
+          <li><a href="pengetahuan.html"><span data-icon="book" data-size="18"></span> Basis pengetahuan</a></li>
+          <li><a href="index.html"><span data-icon="home" data-size="18"></span> Portal publik</a></li>
+        </ul>
+
+        <div class="dash-side__foot">
+          <div class="dash-side__user">
+            <span class="avatar">PD</span>
+            <span>Tim Pusdatin<br><span class="dash-user-note">Sesi demo</span></span>
+          </div>
+          <button class="btn btn--ghost btn--sm" type="button" id="reset-demo-btn">
+            <span data-icon="rotate" data-size="16"></span>
+            Reset data demo
+          </button>
+          <button class="btn btn--ghost btn--sm" type="button" id="logout-btn">
+            <span data-icon="logout" data-size="16"></span>
+            Keluar
+          </button>
+          <span>Data demo tersimpan lokal di peramban ini.</span>
+        </div>
+      </aside>
+
+      <main class="dash-main">
+        <div class="dash-top">
+          <div>
+            <div class="dash-top__title-row">
+              <h1>Antrean tiket</h1>
+              <span id="dash-quota-badge"></span>
+            </div>
+            <p id="dash-date">Ringkasan layanan Pusdatin IBI Kosgoro 1957</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn--outline btn--sm" type="button" id="export-csv">
+              <span data-icon="download" data-size="16"></span>
+              Ekspor CSV
+            </button>
+            <button class="btn btn--outline btn--sm dash-logout" type="button" id="logout-top">
+              <span data-icon="logout" data-size="16"></span>
+              Keluar
+            </button>
+            <a class="btn btn--primary btn--sm" href="tiket.html">
+              <span data-icon="plus" data-size="16"></span>
+              Tiket baru
+            </a>
+          </div>
+        </div>
+
+        <section id="stats" aria-label="Statistik">
+          <div class="kpi-grid" id="kpi-grid"></div>
+
+          <div class="dash-grid dash-grid--equal">
+            <div class="panel">
+              <div class="panel__head">
+                <h2>Statistik tiket masuk</h2>
+                <span class="panel__note" id="chart-in-total"></span>
+              </div>
+              <div class="stat-strip" id="in-stats-summary"></div>
+              <div class="chart" id="chart-in"></div>
+            </div>
+            <div class="panel">
+              <div class="panel__head">
+                <h2>Statistik tiket selesai</h2>
+                <span class="panel__note" id="chart-done-total"></span>
+              </div>
+              <div class="stat-strip" id="done-stats-summary"></div>
+              <div class="chart chart--done" id="chart-done"></div>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="panel">
+              <div class="panel__head">
+                <h2>Kategori terbanyak</h2>
+                <span class="panel__note">Semua tiket</span>
+              </div>
+              <div class="cat-bars" id="cat-bars"></div>
+            </div>
+            <div class="panel">
+              <div class="panel__head">
+                <h2>Ringkasan status &amp; prioritas</h2>
+                <span class="panel__note">Kondisi terkini</span>
+              </div>
+              <div id="status-summary"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="services" aria-label="Status layanan kampus" style="margin-bottom:20px">
+          <div class="panel">
+            <div class="panel__head">
+              <div>
+                <h2>Status layanan kampus</h2>
+                <p class="drawer-note" style="margin:3px 0 0">Pilih status dari dropdown atau isi teks kustom sendiri — langsung tampil di papan beranda publik.</p>
+              </div>
+              <button class="btn btn--outline btn--sm" type="button" id="reset-areas-btn">
+                <span data-icon="rotate" data-size="16"></span>
+                Reset semua ke Aktif
+              </button>
+            </div>
+            <div class="service-ctrl-list" id="service-controls"></div>
+          </div>
+        </section>
+
+        <section id="queue" aria-label="Antrean tiket">
+          <div class="panel" style="padding:18px">
+            <div class="toolbar" style="margin-bottom:16px">
+              <div class="search" style="flex:1 1 280px">
+                <span data-icon="search" data-size="16"></span>
+                <input class="input" id="queue-search" type="search" placeholder="Cari kode, judul, pelapor, lokasi, atau perangkat…" aria-label="Cari tiket">
+              </div>
+              <select class="select" id="filter-category" aria-label="Filter kategori" style="flex:0 1 auto">
+                <option value="">Semua kategori</option>
+              </select>
+              <select class="select" id="filter-location" aria-label="Filter lokasi" style="flex:0 1 auto">
+                <option value="">Semua lokasi</option>
+              </select>
+            </div>
+
+            <div class="tabs" id="status-tabs" role="group" aria-label="Filter status" style="margin-bottom:12px"></div>
+
+            <div class="queue-full-note hide" id="queue-full-note" aria-live="polite"></div>
+
+            <div class="queue-meta" id="queue-meta">
+              <span class="text-muted" id="queue-count"></span>
+              <button class="linklike hide" type="button" id="reset-filters">Reset filter</button>
+            </div>
+
+            <div class="ticket-table-wrap">
+              <table class="ticket-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Tiket</th>
+                    <th scope="col">Pelapor</th>
+                    <th scope="col">Lokasi &amp; perangkat</th>
+                    <th scope="col">Kategori</th>
+                    <th scope="col">Prioritas</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Petugas</th>
+                  </tr>
+                </thead>
+                <tbody id="queue-body"></tbody>
+              </table>
+            </div>
+
+            <div class="empty-state hide" id="queue-empty" style="margin-top:16px">
+              <h3>Tidak ada tiket yang cocok</h3>
+              <p>Ubah kata kunci atau filter status untuk melihat tiket lain.</p>
+              <button class="btn btn--outline btn--sm hide" type="button" id="queue-empty-reset">Reset filter</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer__head">
+      <div>
+        <p class="drawer__code" id="drawer-code"></p>
+        <h2 id="drawer-title">Detail tiket</h2>
+        <div id="drawer-badges"></div>
+      </div>
+      <button class="icon-btn" type="button" id="drawer-close" aria-label="Tutup detail">
+        <span data-icon="close" data-size="16"></span>
+      </button>
+    </div>
+    <div class="drawer__body" id="drawer-body"></div>
+  </aside>
+
+  <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
+    <h2 id="confirm-title">Reset data demo?</h2>
+    <p id="confirm-desc">Seluruh tiket, balasan, dan perubahan status layanan di peramban ini akan dikembalikan ke 15 tiket demo awal (kuota hari ini 5/15).</p>
+    <div class="confirm-dialog__actions">
+      <button class="btn btn--outline btn--sm" type="button" id="confirm-cancel">Batal</button>
+      <button class="btn btn--danger btn--sm" type="button" id="confirm-ok">Reset data demo</button>
+    </div>
+  </dialog>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/report.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

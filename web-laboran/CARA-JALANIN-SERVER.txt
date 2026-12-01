@@ -1,0 +1,149 @@
+==========================================================
+SIM HELPDESK PUSDATIN — IBI KOSGORO 1957
+CARA MENJALANKAN SERVER LOKAL
+==========================================================
+
+Website ini statis (HTML/CSS/JS). Untuk membukanya di komputer
+sendiri, jalankan server lokal sederhana dari folder proyek.
+
+Tidak perlu install apa pun selama Python 3 sudah terpasang.
+
+
+----------------------------------------------------------
+1. BUKA TERMINAL
+----------------------------------------------------------
+
+Windows:
+  - Tekan Win + R, ketik: powershell, lalu Enter
+  - Atau buka Command Prompt / Windows Terminal
+
+Masuk ke folder proyek:
+
+  cd "d:\project\main-lab-helpdesk"
+
+Cek Python:
+
+  python --version
+
+Kalau muncul pesan "python tidak dikenali" (atau membuka
+Microsoft Store), coba:
+
+  py --version
+
+
+----------------------------------------------------------
+2. JALANKAN SERVER
+----------------------------------------------------------
+
+Perintah utama:
+
+  python -m http.server 5173 --bind 127.0.0.1
+
+Kalau memakai py:
+
+  py -m http.server 5173 --bind 127.0.0.1
+
+Opsi --bind 127.0.0.1 membuat server hanya bisa diakses dari
+komputer ini, tidak terbuka ke jaringan lain.
+
+Kalau tidak mau cd dulu, bisa langsung dari folder mana pun:
+
+  python -m http.server 5173 --bind 127.0.0.1 --directory "d:\project\main-lab-helpdesk"
+
+Biarkan terminal tetap terbuka. Kalau berhasil, akan muncul
+kurang lebih:
+
+  Serving HTTP on 127.0.0.1 port 5173 ...
+
+
+----------------------------------------------------------
+3. BUKA WEBSITE
+----------------------------------------------------------
+
+Buka browser, lalu akses:
+
+  http://127.0.0.1:5173/
+
+atau:
+
+  http://localhost:5173/
+
+Halaman langsung:
+
+  http://127.0.0.1:5173/index.html         (landing)
+  http://127.0.0.1:5173/tiket.html         (buat tiket)
+  http://127.0.0.1:5173/lacak.html         (lacak tiket & laporan Excel/Word)
+  http://127.0.0.1:5173/pengetahuan.html   (basis pengetahuan)
+  http://127.0.0.1:5173/dashboard.html     (dashboard Pusdatin)
+
+
+----------------------------------------------------------
+4. LOGIN DASHBOARD (DEMO)
+----------------------------------------------------------
+
+  Nama pengguna : aslab   (atau: pusdatin)
+  PIN           : 1957
+
+
+----------------------------------------------------------
+5. MENGHENTIKAN SERVER
+----------------------------------------------------------
+
+Kembali ke terminal yang menjalankan server, tekan:
+
+  Ctrl + C
+
+Menutup terminal juga akan mematikan server.
+
+
+----------------------------------------------------------
+6. RESET DATA DEMO
+----------------------------------------------------------
+
+Data tiket dan kuota harian (maks. 15 tiket/hari) tersimpan
+di localStorage browser, bukan di server.
+
+Lewat DevTools:
+  1. Buka website
+  2. Tekan F12 -> tab Console
+  3. Jalankan:
+
+       localStorage.clear()
+
+  4. Reload halaman (F5)
+
+Alternatif lewat menu:
+  F12 -> Application -> Local Storage -> hapus key:
+
+       ibi_helpdesk_v2
+       ibi_helpdesk_mine_v2
+
+Setelah reload, 15 tiket demo (5 tiket hari ini, kuota 5/15)
+akan dibuat ulang otomatis.
+
+
+----------------------------------------------------------
+7. KALAU PORT 5173 SUDAH DIPAKAI
+----------------------------------------------------------
+
+Ganti nomor port, misalnya 8000:
+
+  python -m http.server 8000 --bind 127.0.0.1
+
+Lalu buka:
+
+  http://127.0.0.1:8000/
+
+
+----------------------------------------------------------
+8. CATATAN
+----------------------------------------------------------
+
+- Tidak ada backend/database. Semua data demo ada di browser.
+- Sebaiknya jangan buka lewat double-click index.html; pakai
+  server supaya path, query string, dan localStorage konsisten.
+- Server hanya bisa diakses dari komputer ini (127.0.0.1).
+- Alternatif: pakai ekstensi Live Server di VS Code, lalu klik
+  "Go Live". Port bisa berbeda; ikuti URL yang muncul.
+
+==========================================================

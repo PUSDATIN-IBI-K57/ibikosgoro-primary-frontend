@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lacak Tiket — SIM Helpdesk Pusdatin IBI Kosgoro 1957</title>
+  <meta name="description" content="Pantau status penanganan tiket SIM Helpdesk Pusdatin IBI Kosgoro 1957, balas petugas, dan unduh laporan tiket Excel atau Word.">
+  <meta name="theme-color" content="#36454F">
+  <link rel="icon" type="image/png" href="assets/img/logo-ibi.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="track">
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <header id="site-header"></header>
+
+  <main class="page" id="main">
+    <div class="container">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Beranda</a></li>
+        <li aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></li>
+        <li>Lacak tiket</li>
+      </ol>
+
+      <div class="page-head">
+        <p class="eyebrow">Pemantauan tiket · SIM Helpdesk Pusdatin</p>
+        <h1>Lacak tiket Anda</h1>
+        <p class="lead">Masukkan kode tiket, email, atau NIM/NIP untuk melihat status, balasan petugas Pusdatin, riwayat penanganan, serta mengunduh laporan tiket.</p>
+      </div>
+
+      <form class="panel" id="search-form" role="search" style="margin-bottom:22px">
+        <div class="field-grid" style="align-items:end; gap:14px">
+          <div class="field">
+            <label for="search-code">Kode tiket, email, atau NIM/NIP</label>
+            <div class="search">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input class="input" id="search-code" name="q" type="text" placeholder="Contoh: IBI-261125-0001" autocomplete="off">
+            </div>
+          </div>
+          <div class="field" style="grid-column:auto">
+            <button class="btn btn--primary btn--block" type="submit">Lacak tiket</button>
+          </div>
+        </div>
+        <p class="field__hint mt-2" style="margin-bottom:0">
+          Coba contoh dari data demo: <button type="button" class="linklike" id="try-demo">—</button>
+        </p>
+        <p class="field__error mt-1" id="search-error" style="display:none"></p>
+      </form>
+
+      <div id="search-results" class="mb-0"></div>
+      <section id="track-detail" class="hide" aria-live="polite"></section>
+
+      <section class="mt-4" id="my-tickets-section">
+        <div class="section__head" style="margin-bottom:18px">
+          <div>
+            <h2 style="font-size:1.35rem">Tiket dari peramban ini</h2>
+            <p style="font-size:.9rem">Kode tiket yang Anda buat lewat peramban ini tersimpan otomatis.</p>
+          </div>
+        </div>
+        <div id="my-tickets" class="ticket-cards"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/report.js"></script>
+  <script src="assets/js/track.js"></script>
+</body>
+</html>
