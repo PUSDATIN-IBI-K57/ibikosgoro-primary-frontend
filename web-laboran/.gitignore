@@ -1,12 +1,19 @@
-# Materi acuan lokal (skripsi/logo sumber) — tidak dipublikasikan
-itsm lab/
-
-# OS / editor
+# OS
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Editor / IDE
+.vscode/
+.idea/
 *.swp
+*.swo
 
 # Log & cache lokal
 *.log
 __pycache__/
+
+# Catatan sesi AI & dokumen lokal non-kode
+deepseek.md
+memory.md
+*.docx

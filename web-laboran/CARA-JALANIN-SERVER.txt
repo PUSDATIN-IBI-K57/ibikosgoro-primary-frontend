@@ -17,9 +17,9 @@ Windows:
   - Tekan Win + R, ketik: powershell, lalu Enter
   - Atau buka Command Prompt / Windows Terminal
 
-Masuk ke folder proyek:
+Masuk ke folder proyek (sesuaikan dengan lokasi di komputer Anda):
 
-  cd "d:\project\main-lab-helpdesk"
+  cd "path\ke\folder\web-laboran"
 
 Cek Python:
 
@@ -48,7 +48,7 @@ komputer ini, tidak terbuka ke jaringan lain.
 
 Kalau tidak mau cd dulu, bisa langsung dari folder mana pun:
 
-  python -m http.server 5173 --bind 127.0.0.1 --directory "d:\project\main-lab-helpdesk"
+  python -m http.server 5173 --bind 127.0.0.1 --directory "path\ke\folder\web-laboran"
 
 Biarkan terminal tetap terbuka. Kalau berhasil, akan muncul
 kurang lebih:

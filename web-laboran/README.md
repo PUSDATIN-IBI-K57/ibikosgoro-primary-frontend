@@ -14,7 +14,7 @@ Prototipe front-end **SIM Helpdesk Pusdatin** (Pusat Data dan Informasi) **Insti
 Butuh Python 3 (tanpa instalasi dependensi lain).
 
 ```bash
-cd "d:\project\main-lab-helpdesk"
+# Masuk ke folder web-laboran (atau root folder proyek ini)
 python -m http.server 5173 --bind 127.0.0.1
 ```
 
@@ -84,9 +84,6 @@ assets/
   img/logo-ibi.png
 CARA-JALANIN-SERVER.txt   panduan server lokal
 WORKFLOW.md               alur kerja sistem (diagram + aturan transisi + kuota + laporan)
-memory.md                 status proyek & keputusan desain
-deepseek.md               log prompt & progress
-pergantian.docx           daftar perubahan SIM Helpdesk Pusdatin
 ```
 
 Navbar dan footer di-inject `app.js` ke `#site-header`/`#site-footer`; dashboard punya sidebar sendiri.
@@ -97,7 +94,7 @@ Navbar dan footer di-inject `app.js` ke `#site-header`/`#site-footer`; dashboard
 
 Project ini **front-end statis saja**. Belum ada backend, API, database, maupun autentikasi server, jadi **website lain tidak bisa memanggil data tiket**.
 
-> **Keputusan (2026-11-16, #030 — mengganti catatan #022):** database dimiliki **masing-masing website**, bukan satu database terpusat di `main`. Website kampus punya DB-nya sendiri, web perpus punya DB sendiri, helpdesk ini pun nanti punya DB sendiri. Repo `PUSDATIN-IBI-K57/main` hanya wadah branch, **bukan** pusat data. Konsekuensinya: backend/DB helpdesk dibuat di repo ini saat sudah dimulai, dan komunikasi ke website lain dilakukan lewat API masing-masing (bukan membaca tabel orang lain langsung).
+> **Keputusan arsitektur:** database dimiliki **masing-masing website**, bukan satu database terpusat. Website utama kampus punya DB sendiri, web perpustakaan punya DB sendiri, dan helpdesk ini pun nantinya punya DB sendiri. Komunikasi ke website lain dilakukan lewat API masing-masing (bukan membaca tabel database lain secara langsung).
 
 | Lapisan | Status |
 |---|---|
@@ -109,7 +106,7 @@ Project ini **front-end statis saja**. Belum ada backend, API, database, maupun 
 
 Checklist saat backend & DB mulai dibuat:
 
-- [ ] API + database helpdesk disiapkan **di repo/branch ini** (DB sendiri, terpisah dari DB website kampus & web perpus)
+- [ ] API + database helpdesk disiapkan **khusus untuk layanan ini** (DB sendiri, terpisah dari DB website utama kampus & web perpustakaan)
 - [ ] kontrak endpoint tiket disepakati untuk konsumen lain (`GET /tickets`, `GET /tickets/:code`, `POST /tickets`, `PATCH /tickets/:id/status`, `POST /tickets/:id/comments`)
 - [ ] auth per-konsumen (API key / OAuth) + CORS allowlist per domain
 - [ ] penegakan batas kuota 15 tiket/hari di sisi server (atomic check)
@@ -129,8 +126,4 @@ Checklist saat backend & DB mulai dibuat:
 
 ## Repo
 
-Repo wadah multi-proyek kampus: `PUSDATIN-IBI-K57/main`, **satu branch per proyek**:
-
-| Branch | Proyek |
-|---|---|
-| `lab-helpdesk` | Project ini (SIM Helpdesk Pusdatin) |
+Bagian dari repositori frontend Pusdatin IBI-K57: `PUSDATIN-IBI-K57/ibikosgoro-primary-frontend` (direktori `web-laboran/`).
