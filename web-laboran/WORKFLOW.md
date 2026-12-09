@@ -142,7 +142,7 @@ flowchart LR
 
 ## 6. Workflow target (belum berjalan)
 
-Sesuai keputusan **#030**: database milik **masing-masing website** — SIM Helpdesk Pusdatin punya DB sendiri, terpisah dari website kampus dan web perpus. Rencana alurnya:
+Sesuai keputusan arsitektur: database milik **masing-masing website** — SIM Helpdesk Pusdatin punya DB sendiri, terpisah dari website kampus dan web perpus. Rencana alurnya:
 
 1. Pelapor/petugas memanggil API helpdesk (bukan `localStorage`), termasuk validasi kuota 15 tiket/hari di sisi server.
 2. Tiket tersimpan di DB helpdesk; semua peramban melihat data & kuota harian yang sama.
