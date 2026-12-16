@@ -1,0 +1,183 @@
+/* =========================================================================
+   Motion (JS adds .js-motion on <html>)
+   ========================================================================= */
+
+.js-motion [data-reveal] {
+  opacity: 0;
+  transition: opacity 0.22s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 40ms);
+}
+
+.js-motion [data-reveal].is-in {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js-motion [data-reveal] {
+    transform: translateY(10px);
+    transition: opacity 0.26s var(--ease-out), transform 0.26s var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 40ms);
+  }
+
+  .js-motion [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .js-motion [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .drawer {
+    transform: translateX(0);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s var(--ease-out);
+  }
+
+  .drawer.is-open {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.18s var(--ease-out);
+  }
+
+  .toast,
+  .toast.is-visible {
+    transform: translate(-50%, 0);
+  }
+
+  .btn:not(:disabled):hover,
+  .service-row:hover,
+  .ticket-card:hover,
+  .kb-card:hover,
+  .service-row:hover .service-row__arrow,
+  .article-row:hover svg,
+  .kb-card:hover .kb-card__foot svg {
+    transform: none;
+  }
+
+  .board__quota-fill,
+  .quota-meter__fill,
+  .service-row__arrow,
+  .article-row svg,
+  .kb-card__foot svg,
+  .faq summary svg {
+    transition-duration: 0.001ms;
+  }
+}
+
+/* =========================================================================
+   Utilities
+   ========================================================================= */
+
+.hide {
+  display: none !important;
+}
+
+.hr {
+  height: 1px;
+  margin: 22px 0;
+  border: 0;
+  background: var(--line);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mt-0 {
+  margin-top: 0;
+}
+.mt-1 {
+  margin-top: 8px;
+}
+.mt-2 {
+  margin-top: 16px;
+}
+.mt-3 {
+  margin-top: 24px;
+}
+.mt-4 {
+  margin-top: 34px;
+}
+.mb-0 {
+  margin-bottom: 0;
+}
+
+.linklike {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .linklike:hover {
+    text-decoration-color: var(--yellow);
+  }
+}
+
+.flip-x {
+  transform: scaleX(-1);
+}
+
+@media print {
+  .site-nav,
+  .nav-scrim,
+  .site-footer,
+  .dash-side,
+  .dash-top .btn-row,
+  .toolbar,
+  .queue-meta,
+  .report-actions,
+  .drawer-backdrop,
+  .status-actions,
+  .reply-box,
+  .toast,
+  #search-form {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .panel,
+  .form-card,
+  .kpi,
+  .ticket-card,
+  .kb-card,
+  .article {
+    border: 1px solid #ddd;
+    box-shadow: none;
+  }
+}

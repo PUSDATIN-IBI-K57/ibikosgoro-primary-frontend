@@ -11,18 +11,27 @@ Prototipe front-end **SIM Helpdesk Pusdatin** (Pusat Data dan Informasi) **Insti
 
 ## Menjalankan
 
-Butuh Python 3 (tanpa instalasi dependensi lain).
+Website ini statis (HTML/CSS/JS) dan hanya butuh Python 3 (tanpa instalasi dependensi lain).
 
 ```bash
-# Masuk ke folder web-laboran (atau root folder proyek ini)
+# 1. Masuk ke folder web-laboran
+cd web-laboran
+
+# 2. Jalankan server lokal (hanya dapat diakses dari komputer ini)
 python -m http.server 5173 --bind 127.0.0.1
 ```
 
-Buka <http://127.0.0.1:5173/>.
+Buka <http://127.0.0.1:5173/> (atau <http://localhost:5173/>).
 
-Panduan lengkap (ganti port, reset data, menghentikan server): [`CARA-JALANIN-SERVER.txt`](CARA-JALANIN-SERVER.txt).
+> Jangan buka lewat double-click `index.html` — path, query string, dan `localStorage` memerlukan origin `http://`.
 
-> Jangan buka lewat double-click `index.html` — query string dan `localStorage` perlu origin `http://`.
+**Tips cepat:**
+- **Windows (`python` tidak dikenali):** gunakan `py -m http.server 5173 --bind 127.0.0.1`.
+- **Tanpa `cd` terlebih dahulu:** `python -m http.server 5173 --bind 127.0.0.1 --directory web-laboran`.
+- **Port `5173` sudah dipakai:** ganti ke port lain, misalnya `python -m http.server 8000 --bind 127.0.0.1` lalu buka <http://127.0.0.1:8000/>.
+- **Alternatif tanpa Python:** gunakan ekstensi **Live Server** di VS Code lalu klik *Go Live*.
+- **Menghentikan server:** tekan `Ctrl + C` di terminal yang menjalankan server.
+- **Reset data demo:** tekan tombol **Reset data demo** di sidebar dashboard, atau buka DevTools (`F12`) → Console → `localStorage.clear()` → reload (`F5`), atau hapus key `ibi_helpdesk_v2` & `ibi_helpdesk_mine_v2` lewat *Application → Local Storage*.
 
 ---
 
@@ -73,17 +82,26 @@ Key penyimpanan:
 
 ## Struktur
 
-```
+```text
 index.html  tiket.html  lacak.html  pengetahuan.html  dashboard.html
 assets/
-  css/style.css        design system (editorial v2 + dashboard UI v3)
-  js/data.js           kuota, kategori, area kampus, status, prioritas, staf, KB, FAQ, seed
-  js/app.js            store, kuota harian, helper, ikon, shell nav/footer, toast, motion
-  js/report.js         generator laporan per 1 tiket: Excel (.xlsx) & Word (.docx) murni JS
-  js/home.js  ticket.js  track.js  kb.js  dashboard.js
-  img/logo-ibi.png
-CARA-JALANIN-SERVER.txt   panduan server lokal
-WORKFLOW.md               alur kerja sistem (diagram + aturan transisi + kuota + laporan)
+  css/
+    style.css          entrypoint stylesheet (mengimpor seluruh modul CSS secara berurutan)
+    tokens.css         design tokens: warna kampus, shadow, radius, tipografi (Open Sans & JetBrains Mono)
+    base.css           reset, tipografi dasar, container, tombol, badge & tag
+    layout.css         navigasi, hero, facts strip, sections, kategori, alur, FAQ, CTA, footer
+    components.css     formulir tiket, daftar/tabel tiket, detail tiket, basis pengetahuan, toast
+    dashboard.css      tampilan login staf, sidebar, KPI, grafik statistik, status layanan, drawer
+    utilities.css      animasi motion, aksesibilitas reduced-motion, utilitas & print styles
+  js/
+    data.js            kuota, kategori, area kampus, status, prioritas, staf, KB, FAQ, seed
+    app.js             store, kuota harian, helper, ikon, shell nav/footer, toast, motion
+    report.js          generator laporan per 1 tiket: Excel (.xlsx) & Word (.docx) murni JS
+    home.js  ticket.js  track.js  kb.js  dashboard.js
+  img/
+    logo-ibi.png
+README.md              dokumentasi proyek, panduan server lokal, & riwayat perubahan
+WORKFLOW.md            alur kerja sistem (diagram + aturan transisi + kuota + laporan)
 ```
 
 Navbar dan footer di-inject `app.js` ke `#site-header`/`#site-footer`; dashboard punya sidebar sendiri.
@@ -127,3 +145,17 @@ Checklist saat backend & DB mulai dibuat:
 ## Repo
 
 Bagian dari repositori frontend Pusdatin IBI-K57: `PUSDATIN-IBI-K57/ibikosgoro-primary-frontend` (direktori `web-laboran/`).
+
+---
+
+## Riwayat Perubahan
+
+### 2026-12-16 — Perapian Struktur CSS, Font, & Dokumentasi
+- **Modularisasi CSS:** memecah `assets/css/style.css` (4.757 baris) menjadi 6 modul terpisah (`tokens.css`, `base.css`, `layout.css`, `components.css`, `dashboard.css`, `utilities.css`) dengan `style.css` sebagai entrypoint `@import` sehingga urutan *cascade* tetap identik.
+- **Penyeragaman tipografi (5 halaman):** menyamakan Google Fonts di seluruh halaman (`index.html`, `tiket.html`, `lacak.html`, `pengetahuan.html`, dan `dashboard.html`) ke **Open Sans** (teks utama) dan **JetBrains Mono** (kode tiket & angka tabular), serta menghapus token font duplikat `--font-ui` / `--font-code` dan override font khusus pada dashboard.
+- **Konsolidasi dokumentasi:** menggabungkan panduan menjalankan server lokal dari `CARA-JALANIN-SERVER.txt` ke bagian *Menjalankan* pada `README.md`, lalu menghapus `CARA-JALANIN-SERVER.txt` yang redundan.
+- **Standarisasi `.gitignore`:** memindahkan `.gitignore` dari subfolder `web-laboran/` ke root repositori agar berlaku konsisten untuk seluruh sub-proyek.
+
+### 2026-12-09 — Pembersihan Artefak Non-Produksi (PR #4)
+- Menghapus 28 file non-produksi (~3,17 MB): log sesi AI (`deepseek.md`, `memory.md`), dokumen Word binary (`pergantian.docx`), dan folder preview desain yang belum dipakai (`docs/design-preview/`).
+- Membersihkan path lokal komputer pribadi (`d:\project\main-lab-helpdesk`) dan referensi repo lama (`PUSDATIN-IBI-K57/main`) dari dokumentasi.

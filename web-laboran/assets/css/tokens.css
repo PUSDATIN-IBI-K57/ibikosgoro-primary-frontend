@@ -1,0 +1,108 @@
+/* =========================================================================
+   IBI Kosgoro 1957 — SIM Helpdesk Pusdatin
+   Design system v2 — editorial / institutional.
+   Palette & type from "Aturan Warna dan Font":
+   Charcoal #36454F · Soft Yellow #FBB741 · Butter Yellow · Orange Soft.
+   Headings & Body: Open Sans. Code & Tabular: JetBrains Mono.
+   ========================================================================= */
+
+:root {
+  --ink: #1a242b;
+  --charcoal: #36454f;
+  --charcoal-2: #2b3942;
+  --charcoal-3: #141d22;
+  --muted: #4f5f6a;
+  --muted-2: #576772;
+
+  --paper: #f8f5ee;
+  --paper-2: #f1ece1;
+  --dash-canvas: #efede6;
+  --surface-tinted: #f5f3ec;
+  --white: #ffffff;
+
+  --yellow: #fbb741;
+  --butter: #ffd74f;
+  --orange: #f2914e;
+
+  --line: rgba(54, 69, 79, 0.14);
+  --line-2: rgba(54, 69, 79, 0.28);
+  --line-light: rgba(246, 241, 231, 0.16);
+  --border-input: #76848e;
+  --border-outline: #cbd5e1;
+  --border-outline-hover: #94a3b8;
+
+  --ok: #2e7d5b;
+  --danger: #a63b34;
+  --danger-strong: #dc2626;
+  --danger-surface: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-text: #7f1d1d;
+  --chart-done: #16a34a;
+  --chart-done-hover: #15803d;
+
+  --r: 10px;
+  --r-card: 14px;
+  --r-inner: 10px;
+  --r-sm: 6px;
+  --shadow-2: 0 30px 60px -40px rgba(20, 29, 34, 0.45);
+  --shadow-card:
+    0 0 0 1px rgba(26, 36, 43, 0.07),
+    0 1px 2px rgba(26, 36, 43, 0.04),
+    0 6px 16px -6px rgba(26, 36, 43, 0.06);
+  --shadow-card-hover:
+    0 0 0 1px rgba(26, 36, 43, 0.12),
+    0 4px 10px -2px rgba(26, 36, 43, 0.07),
+    0 14px 28px -10px rgba(26, 36, 43, 0.09);
+  --shadow-btn-primary:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(26, 36, 43, 0.14),
+    0 1px 2px rgba(26, 36, 43, 0.12),
+    0 4px 10px -4px rgba(26, 36, 43, 0.22);
+  --shadow-btn-primary-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(26, 36, 43, 0.16),
+    0 3px 8px -2px rgba(26, 36, 43, 0.18),
+    0 10px 20px -10px rgba(26, 36, 43, 0.34);
+  --shadow-btn-outline: 0 1px 2px rgba(26, 36, 43, 0.05);
+  --shadow-board:
+    0 0 0 1px rgba(246, 241, 231, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 24px 54px -28px rgba(0, 0, 0, 0.72),
+    0 8px 20px -8px rgba(0, 0, 0, 0.35);
+  --shadow-drawer:
+    -12px 0 40px -12px rgba(15, 23, 42, 0.26),
+    -1px 0 0 rgba(15, 23, 42, 0.08);
+
+  --nav-h: 72px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --font: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
+
+  --status-masuk-bg: #e0eaff;
+  --status-masuk-text: #1e40af;
+  --status-belum-bg: #fef3c7;
+  --status-belum-text: #92400e;
+  --status-diproses-bg: #ede9fe;
+  --status-diproses-text: #5b21b6;
+  --status-full-bg: #fee2e2;
+  --status-full-text: #991b1b;
+  --status-closed-bg: #dcfce7;
+  --status-closed-text: #166534;
+
+  --priority-high: #b91c1c;
+  --priority-medium: #b45309;
+  --priority-low: #64748b;
+  --category-bg: #f4f4f5;
+  --category-text: #475569;
+
+  --text-strong: #0f172a;
+  --text-slate: #334155;
+  --text-secondary: #526273;
+  --text-secondary-strong: #475569;
+  --text-on-dark: #cbd5e1;
+  --text-on-dark-muted: #94a3b8;
+  --surface-muted: #f8fafc;
+  --border-subtle: #e2e8f0;
+}
