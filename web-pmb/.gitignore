@@ -31,3 +31,23 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+*.md
+!README.md
+
+*.txt
+
+/database
+
+# File bawaan sistem Windows (sering muncul otomatis di folder gambar/aset)
+Thumbs.db
+Desktop.ini
+
+# Folder penyimpanan hasil upload user lokal (jika ada fitur upload berkas pendaftar)
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# File sementara / backup editor
+*.bak
+*.tmp
+
