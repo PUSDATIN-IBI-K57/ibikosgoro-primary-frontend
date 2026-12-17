@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --glass-surface: rgba(255, 255, 255, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.45);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-sans text-charcoal antialiased min-h-screen;
+  background:
+    radial-gradient(at 12% 8%, #FF9F43 0, transparent 45%),
+    radial-gradient(at 88% 18%, #FFBE76 0, transparent 45%),
+    radial-gradient(at 50% 92%, #FFFD74 0, transparent 42%),
+    #fff3e0;
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-heading font-bold tracking-tight;
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl bg-white/35 border border-white/55 rounded-3xl shadow-[0_8px_32px_rgba(54,69,79,0.07)];
+  }
+
+  .glass-card {
+    @apply backdrop-blur-xl bg-white/45 border border-white/60 rounded-2xl shadow-[0_6px_24px_rgba(54,69,79,0.06)];
+  }
+
+  .glass-nav {
+    @apply bg-white/30 backdrop-blur-xl border-b border-white/45 shadow-[0_4px_30px_rgba(54,69,79,0.05)];
+  }
+
+  .btn-cta {
+    @apply bg-[#FBB741] hover:bg-[#f5a623] active:scale-[0.99] text-charcoal font-bold rounded-full shadow-md hover:shadow-lg transition-all px-6 py-3 inline-flex items-center justify-center gap-2;
+  }
+
+  .btn-glass {
+    @apply bg-white/35 backdrop-blur-lg border border-white/60 text-charcoal font-bold rounded-full px-6 py-3 inline-flex items-center justify-center gap-2 hover:bg-white/55 transition-all;
+  }
+
+  .form-input {
+    @apply w-full rounded-xl bg-white/75 border border-charcoal/15 px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:ring-2 focus:ring-soft-orange focus:border-soft-orange transition-all;
+  }
+}
